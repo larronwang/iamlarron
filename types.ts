@@ -21,6 +21,18 @@ export interface Project {
   status?: string;
   caseStudy?: { heading: string; body: string }[];
   imageCaptions?: string[];
+  gallery?: GallerySpread[]; // Optional magazine-style layout for schematicImages
+}
+
+// A magazine spread: images are indices into schematicImages
+export interface GallerySpread {
+  layout: 'image-left' | 'image-right' | 'row' | 'wide';
+  images: number[];
+  imageSpan?: 4 | 5 | 6 | 7;
+  kicker?: string;
+  title?: string;
+  text?: string;
+  quote?: string;
 }
 
 export type SectionId = 'home' | 'portfolio' | 'about' | 'contact';

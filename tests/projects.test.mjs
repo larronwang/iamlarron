@@ -77,4 +77,6 @@ test('The Last Atlas is the third large project with video, links and local imag
   for (const url of [atlas.imageUrl, ...atlas.schematicImages]) {
     assert.ok(existsSync(resolve(root, 'public' + url)), `Missing ${url}`);
   }
+  const used = atlas.gallery.flatMap(s => Array.from(s.images));
+  assert.equal(used.slice().sort((a, b) => a - b).join(','), atlas.schematicImages.map((_, i) => i).join(','));
 });

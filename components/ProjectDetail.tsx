@@ -71,6 +71,103 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({
 
   const hasSchematics = project.schematicImages && project.schematicImages.length > 0;
 
+  // Magazine-style gallery, used only by projects that define `gallery`
+  const IMAGE_SPANS: Record<number, [string, string]> = {
+    4: ['md:col-span-4', 'md:col-span-8'],
+    5: ['md:col-span-5', 'md:col-span-7'],
+    6: ['md:col-span-6', 'md:col-span-6'],
+    7: ['md:col-span-7', 'md:col-span-5'],
+  };
+  const ROW_COLS: Record<number, string> = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3' };
+
+  const MagazineFigure = ({ i, small = false }: { i: number; small?: boolean }) => {
+    const url = project.schematicImages?.[i];
+    if (!url) return null;
+    const caption = project.imageCaptions?.[i];
+    return (
+      <figure className="w-full">
+        <button type="button" onClick={() => setPreviewIndex(i)} aria-label={`Enlarge ${caption || `image ${i + 1}`}`} className="relative block w-full overflow-hidden bg-zinc-950 cursor-zoom-in group">
+          <img src={url} loading="lazy" decoding="async" className="block w-full h-auto transition-transform duration-700 group-hover:scale-[1.02]" alt={caption || `Image ${i + 1}`} />
+        </button>
+        {caption && (
+          <figcaption className={`mt-3 flex gap-3 text-gray-500 leading-relaxed ${small ? 'text-[11px]' : 'text-xs'}`}>
+            <span className="font-mono text-[9px] text-blue-600 tracking-widest pt-[2px] shrink-0">FIG.{String(i + 1).padStart(2, '0')}</span>
+            <span>{caption}</span>
+          </figcaption>
+        )}
+      </figure>
+    );
+  };
+
+  const SpreadText = ({ spread, index }: { spread: NonNullable<typeof project.gallery>[number]; index: number }) => (
+    <div className="space-y-5">
+      {spread.kicker && (
+        <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-blue-600">
+          {String(index + 1).padStart(2, '0')} — {spread.kicker}
+        </p>
+      )}
+      {spread.title && <h3 className="font-black text-2xl md:text-4xl tracking-tighter leading-[0.95] uppercase">{spread.title}</h3>}
+      {spread.text && <p className="text-base md:text-lg font-light text-gray-600 leading-relaxed">{spread.text}</p>}
+      {spread.quote && (
+        <blockquote className="font-serif italic text-xl md:text-2xl text-gray-900 leading-snug border-l-2 border-blue-600 pl-5">
+          “{spread.quote}”
+        </blockquote>
+      )}
+    </div>
+  );
+
+  const MagazineGallery = () => (
+    <div className="max-w-[88vw] md:max-w-6xl mx-auto pb-[12vh]">
+      <div className="py-[6vh] text-center">
+        <span className="text-[9px] font-mono uppercase tracking-[0.6em] text-gray-300">DESIGN SHOWCASE</span>
+      </div>
+      <div className="space-y-[12vh] md:space-y-[16vh]">
+        {project.gallery!.map((spread, s) => {
+          if (spread.layout === 'row') {
+            return (
+              <section key={s} className="space-y-10">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12">
+                  <div className="md:col-span-5"><SpreadText spread={{ ...spread, text: undefined, quote: undefined }} index={s} /></div>
+                  <div className="md:col-span-7 md:pt-6 space-y-5">
+                    {spread.text && <p className="text-base md:text-lg font-light text-gray-600 leading-relaxed">{spread.text}</p>}
+                    {spread.quote && <blockquote className="font-serif italic text-xl md:text-2xl text-gray-900 leading-snug border-l-2 border-blue-600 pl-5">“{spread.quote}”</blockquote>}
+                  </div>
+                </div>
+                <div className={`grid grid-cols-1 ${ROW_COLS[spread.images.length] || 'md:grid-cols-3'} gap-8 md:gap-6 items-start`}>
+                  {spread.images.map((i, k) => (
+                    <div key={i} className={k % 2 === 1 ? 'md:mt-16' : ''}><MagazineFigure i={i} small /></div>
+                  ))}
+                </div>
+              </section>
+            );
+          }
+          if (spread.layout === 'wide') {
+            return (
+              <section key={s} className="space-y-8">
+                {spread.images.map(i => <MagazineFigure key={i} i={i} />)}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12">
+                  <div className="md:col-start-6 md:col-span-7"><SpreadText spread={spread} index={s} /></div>
+                </div>
+              </section>
+            );
+          }
+          const [imgSpan, textSpan] = IMAGE_SPANS[spread.imageSpan || 6];
+          const imageRight = spread.layout === 'image-right';
+          return (
+            <section key={s} className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 items-center">
+              <div className={`${imgSpan} ${imageRight ? 'md:order-2' : ''} space-y-6`}>
+                {spread.images.map(i => <MagazineFigure key={i} i={i} />)}
+              </div>
+              <div className={`${textSpan} ${imageRight ? 'md:order-1' : ''}`}>
+                <SpreadText spread={spread} index={s} />
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   const getYoutubeId = (url: string) => {
     if (!url) return null;
     const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i;
@@ -298,7 +395,9 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({
               </div>
             )}
 
-            {hasSchematics && (
+            {hasSchematics && project.gallery && <MagazineGallery />}
+
+            {hasSchematics && !project.gallery && (
                 <div className="max-w-[85vw] mx-auto pb-[10vh]">
                     <div className="py-[6vh] text-center">
                         <span className="text-[9px] font-mono uppercase tracking-[0.6em] text-gray-300">DESIGN SHOWCASE</span>

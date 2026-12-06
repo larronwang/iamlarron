@@ -190,6 +190,15 @@ export const LARGE_PROJECTS: Project[] = [
       'A forest fire burns until the player finds somewhere cooler or more humid.',
       'After many pulses: rivers, forests, bridges, and a fire still burning in the corner.',
       'The World Map. Each patch of land is pinned to the real place it came from, from bedroom to garden.'
+    ],
+    gallery: [
+      { layout: 'image-right', images: [0], imageSpan: 7, kicker: 'Darkness', title: 'A world that starts with a lantern', text: 'The wizard can only see a few tiles around him. Each press of Space sends a World Pulse outward, and the land it leaves behind depends on the room the player is standing in.' },
+      { layout: 'image-left', images: [1], imageSpan: 5, kicker: 'Hardware', title: 'Three sensors, carried from room to room', text: 'An Arduino with a DHT11 and a light sensor sends temperature, humidity and light to p5.js. It began as Perfect Spot, a small device for comparing how comfortable different places are.', quote: 'Finding a comfortable spot is already a very physical experience.' },
+      { layout: 'row', images: [2, 3, 4], kicker: 'Readings become land', title: 'Same wizard, different rooms', text: 'Cooler air grows snowfields and glacier, humid air grows rivers and wetland, warm dry air grows grassland and dunes. The thresholds follow small, relative changes, because the rooms I could reach differ by only a few degrees.' },
+      { layout: 'image-left', images: [5], imageSpan: 4, kicker: 'Living things', title: 'Before, changing, after', text: 'Every element that can recover has three states, all drawn in code. The game never says what to do: a fire suggests cooling, a wilted flower suggests water.', quote: 'The digital world is no longer just receiving data. It is also giving people reasons to act differently.' },
+      { layout: 'row', images: [6, 7], kicker: 'The world asks back', title: 'Move to make it recover', text: 'A dying tree regrows its leaves when the player carries the sensors somewhere more humid. A forest fire keeps burning until they find somewhere cooler. Sitting still in front of the screen is not enough.' },
+      { layout: 'image-left', images: [8], imageSpan: 7, kicker: 'After many pulses', title: 'A patchwork of places', text: 'Rivers, forests and bridges from different rooms sit side by side. Nothing a pulse creates is erased, so the world keeps a trace of everywhere the player has been.' },
+      { layout: 'image-right', images: [9], imageSpan: 6, kicker: 'The Atlas', title: 'A map of environmental encounters', text: 'The World Map pins each patch of land to the real place it came from. It is not geography: a cold classroom might become a glacier, a steamy bathroom a wetland.', quote: 'What was that place like? Why did I feel that way there?' }
     ]
   },
   {
