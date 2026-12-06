@@ -138,6 +138,61 @@ export const LARGE_PROJECTS: Project[] = [
     ]
   },
   {
+    id: 'l-last-atlas',
+    title: 'The Last Atlas',
+    category: 'Georgia Tech Expressive Computing · Final Project',
+    description: 'A pixel-art world rebuilt by the temperature, humidity and light around you.',
+    fullDescription: 'The Last Atlas is a game-like experience in which a little wizard carries a lantern through a world that has fallen into darkness. He cannot rebuild it alone: an Arduino reads the temperature, humidity and light of the room you are in, and every World Pulse turns those readings into new land. The digital world also asks something back. Dying flowers, a dying tree and a burning forest only recover when you carry the sensors somewhere more humid or cooler, so the game changes where you go in real life.',
+    imageUrl: '/projects/the-last-atlas/cover.jpg',
+    year: 'Fall 2026',
+    role: 'Solo — Concept, Programming, Pixel Art, Hardware',
+    displaySize: 'large',
+    status: 'Playable prototype · Arduino + p5.js',
+    tools: ['p5.js', 'Arduino', 'DHT11 Temperature & Humidity Sensor', 'Light Sensor', 'Pixel Art', 'Physical Computing'],
+    videoUrl: 'https://youtu.be/nP0I2OrmhnE',
+    videoLabel: 'Project Video',
+    videoPosition: 'before',
+    externalUrl: 'https://editor.p5js.org/larronwang/full/J4-4TgwDn',
+    externalUrlLabel: 'Open the p5.js project',
+    extraLinks: [
+      { label: 'Watch on YouTube', url: 'https://youtu.be/nP0I2OrmhnE' }
+    ],
+    caseStudy: [
+      { heading: 'A world inside a speck of dust', body: 'The idea came from science fiction about worlds nested inside other worlds: the marble galaxy at the end of Men in Black, and Horton Hears a Who!, where an elephant’s actions decide the fate of a city on a speck of dust. I wanted the same relationship between a room and a digital world. Boktai, which read real sunlight through a sensor in its cartridge, showed me that the physical environment itself can be the controller.' },
+      { heading: 'From Perfect Spot to a game', body: 'The project began as Perfect Spot, an earlier Arduino exercise: a DHT11 temperature and humidity sensor, a light sensor and an LCD that helped compare places by how comfortable they were. For the theme Body / Environmental Entanglements I noticed that finding a comfortable spot is already a bodily act. We move somewhere warmer when we feel cold without checking a number. So instead of finding the best spot, each place could build a different part of another world.' },
+      { heading: 'World Pulse: readings become land', body: 'The world starts almost completely dark; the wizard’s lantern lights only a few tiles. Pressing Space releases a World Pulse, a circular wave that creates land from the current temperature, humidity and light. Cooler readings grow snowfields and glaciers, higher humidity grows rivers, wetlands and forests, warmer and drier air grows grassland, dunes and desert, and low light turns forests dark. The landscapes are not a climate model. A classroom chilled by air conditioning is not a snowfield, but snow is a way to show how that room felt.' },
+      { heading: 'Relative, not absolute', body: 'I first tested the idea in Python with simulated data, then built a simulation mode in p5.js with adjustable values before connecting the real sensors. Real readings barely moved between the places I could reach, so absolute climate thresholds made most landscapes impossible. I recalibrated the system to respond to small, relative changes in the local environment. That decision taught me that data carries no visual meaning on its own: the link between a reading and a snowy landscape is a design choice.' },
+      { heading: 'The digital world asks you to move', body: 'Up to this point the room controlled the screen, but not the other way round. I added things that need a different environment to recover: wilted flowers that bloom again with more humidity, a dying tree that regrows its leaves, a forest fire that goes out somewhere cooler or more humid. There are no task menus or extra buttons. Seeing fire makes you think of cooling and moisture, and the game becomes a reason to notice the difference between your bedroom and the hallway.' },
+      { heading: 'An atlas of places you have been', body: 'Every piece of land a pulse creates stays, and together they form a World Map. Players can pin markers such as Bedroom, Kitchen or Garden, so the map becomes a record of environmental encounters rather than geography. The name holds three meanings: an atlas as a collection of maps, Atlas the Titan carrying the heavens, and the last record of a world that was lost and slowly rebuilt.' },
+      { heading: 'What I learned', body: 'Deborah Lupton’s Feeling Your Data and Desjardins and Tihanyi’s ListeningCups shaped how I read the project. A sensor can say a room is 21°C, but not how cold someone feels there; three sensors cannot measure comfort or memory. The landscapes are my interpretations, and the stories come from the player who connects a snowfield to a cold classroom. Collecting data was also not neutral: once a dying tree needed humidity, the same readings changed what I paid attention to and where I went.' },
+      { heading: 'What comes next', body: 'Players still steer the wizard with a keyboard. Next I want to move the experience onto a phone and use GPS, so walking across the Georgia Tech campus moves the wizard and builds a campus of forests, rivers and glaciers instead of buildings and roads. That brings new problems, indoor positioning accuracy and location privacy, and players would need to choose which places are recorded.' }
+    ],
+    schematicImages: [
+      '/projects/the-last-atlas/world-pulse.jpg',
+      '/projects/the-last-atlas/arduino-sensors.jpg',
+      '/projects/the-last-atlas/glacier.jpg',
+      '/projects/the-last-atlas/wetland-hallway.jpg',
+      '/projects/the-last-atlas/desert-pulse.jpg',
+      '/projects/the-last-atlas/sprite-states.png',
+      '/projects/the-last-atlas/dying-tree-humidity.jpg',
+      '/projects/the-last-atlas/fire-out.jpg',
+      '/projects/the-last-atlas/big-map.jpg',
+      '/projects/the-last-atlas/world-map-labels.jpg'
+    ],
+    imageCaptions: [
+      'The first World Pulse: a ring of new land spreads out from the wizard’s lantern into the darkness.',
+      'The hardware: Arduino, DHT11 temperature and humidity sensor, light sensor and LCD.',
+      'A cooler place turns the next pulse into snowfields and glacier.',
+      'Higher humidity in a real place (inset) grows rivers and wetland.',
+      'Warmer, drier air builds grassland and dunes.',
+      'The living elements, drawn in code: before, changing, and after the right conditions are found.',
+      'A dying tree. Moving somewhere more humid (inset) brings its leaves back.',
+      'A forest fire burns until the player finds somewhere cooler or more humid.',
+      'After many pulses: rivers, forests, bridges, and a fire still burning in the corner.',
+      'The World Map. Each patch of land is pinned to the real place it came from, from bedroom to garden.'
+    ]
+  },
+  {
     id: 'l3',
     title: "Borderline",
     category: "Course Project",

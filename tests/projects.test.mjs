@@ -17,15 +17,15 @@ const { ALL_PROJECTS, KEY_PROJECTS, LARGE_PROJECTS, MEDIUM_PROJECTS } = module.e
 const newIds = ['l-same-table', 'l-the-pass', 'l-classroom'];
 
 test('all 14 original projects remain and the three new projects lead the medium tier', () => {
-  assert.equal(ALL_PROJECTS.length, 17);
+  assert.equal(ALL_PROJECTS.length, 18);
   assert.deepEqual(Array.from(MEDIUM_PROJECTS.slice(0, 3), p => p.id), newIds);
-  assert.deepEqual(Array.from(KEY_PROJECTS, p => p.id), ['l1', 'l2', 'l3', 'l4']);
-  assert.equal(LARGE_PROJECTS.length, 4);
+  assert.deepEqual(Array.from(KEY_PROJECTS, p => p.id), ['l1', 'l2', 'l-last-atlas', 'l3', 'l4']);
+  assert.equal(LARGE_PROJECTS.length, 5);
   for (const id of newIds) {
     assert.equal(ALL_PROJECTS.find(p => p.id === id).displaySize, 'medium');
     assert.ok(!LARGE_PROJECTS.some(p => p.id === id));
   }
-  assert.deepEqual(Array.from(ALL_PROJECTS.slice(4, 7), p => p.id), newIds);
+  assert.deepEqual(Array.from(ALL_PROJECTS.slice(5, 8), p => p.id), newIds);
   for (const id of ['l1', 'l2', 'l3', 'l4', 'm1', 'm2', 'm3', 'm4', 's0', 's1', 's2', 's3', 's4', 's5']) {
     assert.ok(ALL_PROJECTS.some(p => p.id === id), `Missing original project ${id}`);
   }
@@ -65,4 +65,16 @@ test('HCI contribution, team attribution and unvalidated concepts are explicit',
   assert.equal(hci.extraLinks.map(l => l.label).join(' | '), 'Figma prototype · Student | Figma prototype · Instructor');
   assert.ok(hci.extraLinks.every(l => l.url.startsWith('https://www.figma.com/proto/CQxlXj2BGaYYTSDvdYpBt9')));
   assert.ok(existsSync(resolve(root, 'public', hci.externalUrl.slice(1))));
+});
+
+test('The Last Atlas is the third large project with video, links and local images', () => {
+  const atlas = ALL_PROJECTS.find(p => p.id === 'l-last-atlas');
+  assert.equal(LARGE_PROJECTS[2].id, 'l-last-atlas');
+  assert.equal(atlas.displaySize, 'large');
+  assert.equal(atlas.videoUrl, 'https://youtu.be/nP0I2OrmhnE');
+  assert.equal(atlas.externalUrl, 'https://editor.p5js.org/larronwang/full/J4-4TgwDn');
+  assert.equal(atlas.schematicImages.length, atlas.imageCaptions.length);
+  for (const url of [atlas.imageUrl, ...atlas.schematicImages]) {
+    assert.ok(existsSync(resolve(root, 'public' + url)), `Missing ${url}`);
+  }
 });
