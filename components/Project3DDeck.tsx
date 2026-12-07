@@ -62,90 +62,16 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
           will-change: transform, margin-left;
         }
 
-        /* Album body: front cover at z=0, depth extends backwards */
         .${deckId}-spine {
           position: absolute;
           left: 0;
           top: 0;
-          transform-origin: left center;
-          transform: rotateY(90deg);
-          background-size: cover;
-          background-position: left center;
-          overflow: hidden;
-          pointer-events: none;
-        }
-        .${deckId}-spine::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(to right, rgba(0,0,0,0.28), rgba(0,0,0,0.12));
-        }
-        .${deckId}-top {
-          position: absolute;
-          left: 0;
-          top: 0;
-          width: 100%;
-          transform-origin: top center;
-          transform: rotateX(-90deg);
-          background: linear-gradient(to bottom, #fafafa, #dedede);
-          pointer-events: none;
-        }
-        .${deckId}-back {
-          position: absolute;
-          left: 0;
-          top: 0;
-          width: 100%;
-          background: #1a1a1a;
-          pointer-events: none;
-        }
-        .${deckId}-gloss {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(118deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 28%, rgba(255,255,255,0) 42%, rgba(255,255,255,0) 78%, rgba(255,255,255,0.12) 100%);
-          pointer-events: none;
-        }
-        .${deckId}-disc {
-          position: absolute;
-          top: 4%;
-          left: 4%;
-          width: 92%;
-          transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-          pointer-events: none;
-        }
-        .${deckId}-disc-face {
-          width: 100%;
           height: 100%;
-          border-radius: 50%;
-          background:
-            conic-gradient(from 30deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 12%, rgba(255,255,255,0.08) 25%, rgba(255,255,255,0) 40%, rgba(255,255,255,0.10) 55%, rgba(255,255,255,0) 70%, rgba(255,255,255,0.08) 85%, rgba(255,255,255,0.10)),
-            repeating-radial-gradient(circle, #111 0 1.5px, #1d1d1d 1.5px 3px);
-          box-shadow: 0 6px 18px rgba(0,0,0,0.35);
-          position: relative;
-          animation: ${deckId}-spin 6s linear infinite;
-          animation-play-state: paused;
-        }
-        .${deckId}-card.active .${deckId}-disc-face { animation-play-state: running; }
-        .${deckId}-disc-label {
-          position: absolute;
-          top: 33%; left: 33%;
-          width: 34%; height: 34%;
-          border-radius: 50%;
-          background-size: cover;
-          background-position: center;
-          box-shadow: 0 0 0 2px rgba(0,0,0,0.6);
-        }
-        .${deckId}-disc-label::after {
-          content: '';
-          position: absolute;
-          top: 50%; left: 50%;
-          width: 9%; height: 9%;
-          transform: translate(-50%, -50%);
-          border-radius: 50%;
-          background: #F5F5F7;
-        }
-        @keyframes ${deckId}-spin { to { transform: rotate(360deg); } }
-        @media (prefers-reduced-motion: reduce) {
-          .${deckId}-disc-face { animation: none; }
+          width: 1px;
+          transform-origin: left;
+          transform: rotateY(-90deg);
+          background: rgba(0,0,0,0.08);
+          pointer-events: none;
         }
 
         .${deckId}-shadow {
@@ -185,9 +111,7 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
             const variance = 10;
             const width = (baseWidth + (r1 * variance * 2 - variance)) * scale;
             // Image is strictly square, but card container is taller to fit text below
-            const imageHeight = width;
-            // A thin but solid sleeve: just enough depth to feel like an object
-            const depth = Math.max(3, width * 0.022);
+            const imageHeight = width; 
             const textHeight = 104;
             const totalHeight = imageHeight + textHeight;
 
@@ -250,28 +174,12 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
               >
                 {/* Shadow logic attached to the bottom of the square image, not the whole container */}
                 <div className={`${deckId}-shadow`} style={{ bottom: `${textHeight}px` }}></div>
-                {/* Album body: back, top edge and side edge give the cover real depth */}
-                <div className={`${deckId}-back`} style={{ height: `${imageHeight}px`, transform: `translateZ(-${depth}px)` }}></div>
-                <div className={`${deckId}-top`} style={{ height: `${depth}px` }}></div>
-                <div
-                  className={`${deckId}-spine`}
-                  style={{ width: `${depth}px`, height: `${imageHeight}px`, backgroundImage: `url(${project.imageUrl})` }}
-                ></div>
-
-                {/* Record tucked inside the sleeve; slides out on hover */}
-                <div
-                  className={`${deckId}-disc`}
-                  style={{ height: `${imageHeight * 0.92}px`, transform: `translateZ(-${depth * 0.5}px) translateX(${isHovered ? 40 : 0}%)` }}
-                >
-                  <div className={`${deckId}-disc-face`}>
-                    <div className={`${deckId}-disc-label`} style={{ backgroundImage: `url(${project.imageUrl})` }}></div>
-                  </div>
-                </div>
+                <div className={`${deckId}-spine`} style={{ height: `${imageHeight}px` }}></div>
 
                 {/* 1. Square Image Surface */}
-                <div
+                <div 
                   className="absolute top-0 left-0 w-full bg-white shadow-xl backface-hidden overflow-hidden border border-gray-100"
-                  style={{ height: `${imageHeight}px`, transform: 'translateZ(0.5px)' }}
+                  style={{ height: `${imageHeight}px` }}
                 >
                   <img
                     src={project.imageUrl}
@@ -283,7 +191,6 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
                   {/* Visual textures */}
                   <div className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-multiply bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-20 pointer-events-none" />
-                  <div className={`${deckId}-gloss`} />
                 </div>
 
                 {/* 2. Text Label Area (External - Below Image) */}

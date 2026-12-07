@@ -321,6 +321,71 @@ export const LARGE_PROJECTS: Project[] = [
 export const MEDIUM_PROJECTS: Project[] = [
   ...NEW_PROJECTS,
   {
+    id: 'm-calendar',
+    title: 'Yiyang’s Calendar',
+    category: 'Georgia Tech UI Software Course · Individual Project',
+    description: 'A desktop calendar you can drag, draw on and flip like paper.',
+    fullDescription: 'Yiyang’s Calendar is a Java Swing desktop calendar built up over a semester of assignments, from an empty window with controls to custom-painted day and month views, stroke gestures and an interactive page-turn animation. Every view is drawn by hand in Java2D rather than assembled from stock components, so each interaction (dragging out a new event, moving one, drawing a check mark to tag it, pulling a page across to change the month) had to be designed, hit-tested and painted from scratch.',
+    imageUrl: '/projects/calendar/cover.jpg',
+    year: 'Fall 2026',
+    role: 'Solo — Interaction Design & Java Development',
+    displaySize: 'medium',
+    status: 'Course project · Java desktop app',
+    tools: ['Java 21', 'Swing', 'Java2D', '$1 Unistroke Recognizer', 'Gesture Interaction', 'Animation'],
+    caseStudy: [
+      { heading: 'What it is', body: 'A desktop calendar in Java Swing, built alone across the semester’s assignments: first the window, controls and menus, then a custom day view, a custom month view, pen-style gestures and finally animation. I designed and wrote it myself. The toolbar icons were generated with AI, and gesture matching uses the published $1 Unistroke Recognizer by Wobbrock, Wilson and Li.' },
+      { heading: 'Two buttons, two vocabularies', body: 'The left mouse button does direct manipulation and the right button draws commands. A right-press within 12 px of a page edge grabs the page instead of starting a stroke. Keeping every input on exactly one path meant a gesture can never move an event by accident, and dragging never triggers a command.' },
+      { heading: 'A day view you can draw into', body: 'The day view paints a 24-hour grid. Dragging across empty time shows a gray preview snapped to 15 minutes; on release, the appointment dialog opens with the start and end already filled in. Events can be dragged to a new time without changing their length, and overlapping events split the column so none of them hides another.' },
+      { heading: 'A month view that stays readable', body: 'The month grid lists each day’s events by start time. When a day has more than fits, the last row becomes “+N more” instead of overflowing the cell. Events can be dragged from one date cell to another.' },
+      { heading: 'Commands as strokes', body: 'Right-button strokes go to the $1 recognizer, and each match acts on the event or date under the start of the stroke: brackets turn the page, delete removes an event, a circle clears a day, star, check, x and pigtail toggle the Vacation, School, Work and Family tags, caret and v move an event an hour, and a zig-zag copies it across the week or down the month. Before $1 runs, my own scratch-out heuristic looks for at least two left–right reversals with four times more horizontal than vertical travel, and deletes every event the stroke crosses. The recognized name and score show in the status bar, so the user always knows what the system understood.' },
+      { heading: 'Turning the page', body: 'Previous and Next don’t swap the view instantly. The current page and the target page are both rendered offscreen, then each frame paints the target underneath, the current page clipped to what is left, and a 40 px paper fold at the moving edge. Buttons play the turn over 1000 ms on a 16 ms timer. For the graduate feature, the user can right-drag a page edge: progress follows the cursor, releasing before halfway snaps back, and at or past halfway the turn completes, with the remaining time scaled to the distance left.' },
+      { heading: 'What I learned', body: 'Building every view by hand made the hidden work of a toolkit visible: hit-testing, snapping, overlap layout, repaint timing. The most important design decision was not a visual one but the input routing, deciding which button and which part of the screen owns which action, so that direct manipulation, gestures and animation never compete for the same mouse event.' }
+    ],
+    schematicImages: [
+      '/projects/calendar/fig-input.png',
+      '/projects/calendar/day.jpg',
+      '/projects/calendar/drag-create.jpg',
+      '/projects/calendar/dialog.jpg',
+      '/projects/calendar/day-after-create.jpg',
+      '/projects/calendar/gesture-check.jpg',
+      '/projects/calendar/gesture-result.jpg',
+      '/projects/calendar/fig-gestures.png',
+      '/projects/calendar/month.jpg',
+      '/projects/calendar/pageturn-month-a.jpg',
+      '/projects/calendar/january.jpg',
+      '/projects/calendar/pageturn-month-drag.jpg',
+      '/projects/calendar/pageturn-day.jpg',
+      '/projects/calendar/fig-pageturn.png'
+    ],
+    imageCaptions: [
+      'Input routing: the left button manipulates, the right button draws commands or grabs the page.',
+      'The day view. Overlapping events split the column; tags sit under each title.',
+      'Dragging across empty time: a gray preview snapped to 15 minutes.',
+      'On release, the dialog opens with the dragged start and end already filled in.',
+      'The new event on the grid.',
+      'A check mark drawn with the right button over “Climbing”.',
+      'Recognized as “check” (score 0.9077): the School tag is added.',
+      'The gesture vocabulary and the scratch-out heuristic.',
+      'The month view. Busy days collapse into “+N more”.',
+      'Pressing Next: December turns away to reveal January.',
+      'The turn completes on January 2027.',
+      'Right-dragging the page edge. Released before halfway, it snaps back to December.',
+      'The same page turn in the day view, moving to the next day.',
+      'How the turn is rendered and timed.'
+    ],
+    gallery: [
+      { layout: 'wide', images: [0], kicker: 'Interaction model', title: 'One mouse, two vocabularies', text: 'Every input has exactly one owner. Left-drag creates and moves events. Right-drag draws a command, unless it starts at a page edge, where it turns the page.' },
+      { layout: 'image-right', images: [1], imageSpan: 7, kicker: 'Day view', title: 'Painted by hand', text: 'A 24-hour grid drawn in Java2D. Events that overlap share the column side by side instead of stacking on top of each other.' },
+      { layout: 'row', images: [2, 3, 4], kicker: 'Direct manipulation', title: 'Drag out the time, then name it', text: 'The preview snaps to 15 minutes as you drag. Letting go opens the dialog with the times already set, so the user only types a title.' },
+      { layout: 'row', images: [5, 6], kicker: 'Gestures', title: 'Draw a check, get a tag', text: 'The stroke starts on the event it should act on. The status bar reports what was recognized and how confident the match was.' },
+      { layout: 'wide', images: [7], kicker: 'Vocabulary', title: 'Twelve strokes', text: 'Navigation, deletion, tagging, rescheduling and repeating, plus a scratch-out heuristic that runs before the recognizer.' },
+      { layout: 'image-left', images: [8], imageSpan: 7, kicker: 'Month view', title: 'Readable when busy', text: 'Events are sorted by start time in each cell. When a day is full, the last row becomes “+N more”, and any event can be dragged to another date.' },
+      { layout: 'row', images: [9, 10], kicker: 'Animation', title: 'Next turns the page', text: 'The old month peels away over one second and January is revealed underneath. The date only changes once the turn has finished.' },
+      { layout: 'row', images: [11, 12], kicker: 'Graduate feature', title: 'Pull the page yourself', text: 'Right-drag either edge and the page follows the cursor. Let go before halfway and it falls back; past halfway it completes. It works in both views.' },
+      { layout: 'wide', images: [13], kicker: 'Under the hood', title: 'Two offscreen pages and a fold', text: 'Both pages are rendered offscreen before the animation starts, so each frame is just two images, a clip and a gradient.' }
+    ]
+  },
+  {
     id: 'm1',
     title: "Finder",
     category: "Personal Project",
@@ -492,7 +557,7 @@ export const MINOR_PROJECTS = [...MEDIUM_PROJECTS, ...SMALL_PROJECTS];
 
 // Groups for the spread-out project index below the album deck
 export const PROJECT_GROUPS: { id: string; label: string; ids: string[] }[] = [
-  { id: 'hci', label: 'HCI & Interaction', ids: ['l-classroom', 'l1', 'm1', 'l-same-table', 's0'] },
+  { id: 'hci', label: 'HCI & Interaction', ids: ['l-classroom', 'l1', 'm-calendar', 'm1', 'l-same-table', 's0'] },
   { id: 'games', label: 'Games', ids: ['l2', 'l-last-atlas', 'l3', 'l-the-pass'] },
   { id: 'architecture', label: 'Architecture', ids: ['l4', 'm2', 'm3', 'm4', 's1', 's2', 's3', 's4', 's5'] },
 ];

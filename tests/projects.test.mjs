@@ -14,11 +14,11 @@ const compiled = ts.transpileModule(source, {
 const module = { exports: {} };
 runInNewContext(compiled, { module, exports: module.exports });
 const { ALL_PROJECTS, KEY_PROJECTS, LARGE_PROJECTS, MEDIUM_PROJECTS, PROJECT_GROUPS } = module.exports;
-const newIds = ['l-same-table', 'l-the-pass', 'l-classroom'];
+const newIds = ['l-same-table', 'l-the-pass', 'l-classroom', 'm-calendar'];
 const mediumNewIds = ['l-same-table', 'l-the-pass'];
 
 test('all 14 original projects remain; Question Parking Lot leads the large tier', () => {
-  assert.equal(ALL_PROJECTS.length, 18);
+  assert.equal(ALL_PROJECTS.length, 19);
   assert.deepEqual(Array.from(MEDIUM_PROJECTS.slice(0, 2), p => p.id), mediumNewIds);
   assert.deepEqual(Array.from(KEY_PROJECTS, p => p.id), ['l-classroom', 'l1', 'l2', 'l-last-atlas', 'l3', 'l4']);
   assert.equal(LARGE_PROJECTS.length, 6);
@@ -90,4 +90,11 @@ test('every project sits in exactly one index group', () => {
   const ids = PROJECT_GROUPS.flatMap(g => Array.from(g.ids));
   assert.equal(new Set(ids).size, ids.length);
   assert.deepEqual(ids.slice().sort(), ALL_PROJECTS.map(p => p.id).sort());
+});
+
+test('the calendar project credits the $1 recognizer and uses every image', () => {
+  const cal = ALL_PROJECTS.find(p => p.id === 'm-calendar');
+  assert.match(cal.caseStudy.map(s => s.body).join(' '), /Wobbrock, Wilson and Li/);
+  const used = cal.gallery.flatMap(s => Array.from(s.images));
+  assert.equal(used.slice().sort((a, b) => a - b).join(','), cal.schematicImages.map((_, i) => i).join(','));
 });
