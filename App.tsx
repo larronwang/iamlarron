@@ -3,7 +3,8 @@ import Navbar from './components/Navbar.tsx';
 import HeroCanvas from './components/HeroCanvas.tsx';
 import ProjectDetail from './components/ProjectDetail.tsx';
 import Project3DDeck from './components/Project3DDeck.tsx';
-import { KEY_PROJECTS, MINOR_PROJECTS, ABOUT_DATA } from './constants.ts';
+import ProjectIndex from './components/ProjectIndex.tsx';
+import { KEY_PROJECTS, MINOR_PROJECTS, ABOUT_DATA, PROJECT_GROUPS } from './constants.ts';
 import { Project } from './types.ts';
 import { Mail } from 'lucide-react';
 
@@ -168,6 +169,11 @@ const App: React.FC = () => {
                   featuredIds={featuredIds}
               />
           </div>
+        </section>
+
+        {/* Project Index: every project spread out, grouped by discipline */}
+        <section id="index" className="py-24 bg-gray-50 border-t border-gray-200">
+          <ProjectIndex projects={ALL_PROJECTS} groups={PROJECT_GROUPS} onProjectClick={handleOpenProject} />
         </section>
 
         {/* About Section */}

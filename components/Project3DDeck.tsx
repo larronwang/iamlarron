@@ -33,15 +33,8 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
 
   const hoveredProject = hoveredIndex !== null ? projects[hoveredIndex] : null;
   
-  const getActivePushDistance = () => {
-    if (!hoveredProject) return 0;
-    switch (hoveredProject.displaySize) {
-      case 'large': return 420;
-      case 'medium': return 300;
-      case 'small': return 180;
-      default: return 220;
-    }
-  };
+  // Every cover in the deck uses the large album size
+  const getActivePushDistance = () => (hoveredProject ? 420 : 0);
 
   const activePushDistance = getActivePushDistance() * scale;
 
@@ -112,19 +105,8 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
             const r2 = seededRandom(index * 3 + 2);
             const r3 = seededRandom(index * 11 + 3);
             
-            let baseWidth = 220;
-            let baseMargin = -150;
-            
-            if (project.displaySize === 'large') {
-                baseWidth = 440;
-                baseMargin = -320;
-            } else if (project.displaySize === 'medium') {
-                baseWidth = 310;
-                baseMargin = -210;
-            } else {
-                baseWidth = 190;
-                baseMargin = -130;
-            }
+            const baseWidth = 440;
+            const baseMargin = -320;
 
             const variance = 10;
             const width = (baseWidth + (r1 * variance * 2 - variance)) * scale;
@@ -224,7 +206,7 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
                       <p className="font-mono text-blue-500 mb-1 uppercase tracking-[0.12em] line-clamp-2" style={{ fontSize: `${Math.max(7, 10 * scale)}px` }}>
                         {project.category}
                       </p>
-                      <h4 className="text-black font-bold leading-tight tracking-tight line-clamp-2" style={{ fontSize: `${Math.max(11, (project.displaySize === 'large' ? 23 : 17) * scale)}px` }}>
+                      <h4 className="text-black font-bold leading-tight tracking-tight line-clamp-2" style={{ fontSize: `${Math.max(11, 23 * scale)}px` }}>
                         {project.title}
                       </h4>
                       <p className="text-gray-400 mt-1 uppercase tracking-wide font-medium line-clamp-2" style={{ fontSize: `${Math.max(7, 10 * scale)}px` }}>

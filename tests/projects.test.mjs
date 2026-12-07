@@ -13,7 +13,7 @@ const compiled = ts.transpileModule(source, {
 }).outputText;
 const module = { exports: {} };
 runInNewContext(compiled, { module, exports: module.exports });
-const { ALL_PROJECTS, KEY_PROJECTS, LARGE_PROJECTS, MEDIUM_PROJECTS } = module.exports;
+const { ALL_PROJECTS, KEY_PROJECTS, LARGE_PROJECTS, MEDIUM_PROJECTS, PROJECT_GROUPS } = module.exports;
 const newIds = ['l-same-table', 'l-the-pass', 'l-classroom'];
 const mediumNewIds = ['l-same-table', 'l-the-pass'];
 
@@ -84,4 +84,10 @@ test('The Last Atlas is the fourth large project with video, links and local ima
   }
   const used = atlas.gallery.flatMap(s => Array.from(s.images));
   assert.equal(used.slice().sort((a, b) => a - b).join(','), atlas.schematicImages.map((_, i) => i).join(','));
+});
+
+test('every project sits in exactly one index group', () => {
+  const ids = PROJECT_GROUPS.flatMap(g => Array.from(g.ids));
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual(ids.slice().sort(), ALL_PROJECTS.map(p => p.id).sort());
 });
