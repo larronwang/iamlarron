@@ -282,22 +282,24 @@ img{max-width:100%}
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">Georgia Tech · CS 6750 Human-Computer Interaction · Group project · D3 prototype, November 2026</p>
+    <p class="eyebrow">Georgia Tech · CS 6750 Human-Computer Interaction · Group project · D1–D4, September–December 2026</p>
     <h1>Question<br>Parking Lot</h1>
     <p class="tagline">Capture now. Reflect later. Ask safely. Learn with follow-up.</p>
     <p class="lede">Bookmark a confusing moment during the lecture. Ask about it after class, when you can say what you need.</p>
     <div class="proto-links">
+      <a href="https://question-parking-lot-evaluation-yiwang.larronwang.chatgpt.site/#student" target="_blank" rel="noopener noreferrer">Live prototype · Student ↗</a>
+      <a href="https://question-parking-lot-evaluation-yiwang.larronwang.chatgpt.site/#instructor" target="_blank" rel="noopener noreferrer">Live prototype · Instructor ↗</a>
       <a href="https://www.figma.com/proto/CQxlXj2BGaYYTSDvdYpBt9?node-id=37-157&amp;page-id=35%3A2071&amp;starting-point-node-id=37%3A157&amp;scaling=scale-down" target="_blank" rel="noopener noreferrer">Figma prototype · Student ↗</a>
       <a href="https://www.figma.com/proto/CQxlXj2BGaYYTSDvdYpBt9?node-id=53-717&amp;page-id=35%3A2071&amp;starting-point-node-id=53%3A717&amp;scaling=scale-down" target="_blank" rel="noopener noreferrer">Figma prototype · Instructor ↗</a>
     </div>
     <div class="lane" aria-hidden="true"></div>
     <div class="bays">
       <div class="bay"><b>Team</b><span>4 designers</span></div>
-      <div class="bay"><b>My role</b><span>Concept, research, prototype</span></div>
-      <div class="bay"><b>Prototype</b><span>Figma, low-fidelity, desktop</span></div>
-      <div class="bay"><b>Evaluation</b><span>2 walkthroughs, 2 heuristic reviews</span></div>
+      <div class="bay"><b>My role</b><span>Concept, research, prototype, evaluation</span></div>
+      <div class="bay"><b>Prototype</b><span>Figma (D3) · working web build (D4)</span></div>
+      <div class="bay"><b>Evaluation</b><span>4 inspections · 1 think-aloud · 1 expert session</span></div>
       <div class="bay"><b>Scenario</b><span>Intro to ML · Week 8 · Slide 18</span></div>
-      <div class="bay"><b>Status</b><span>Iterating toward think-aloud tests</span></div>
+      <div class="bay"><b>Status</b><span>Tested with people · in progress</span></div>
     </div>
   </div>
 </header>
@@ -328,6 +330,8 @@ img{max-width:100%}
         <li>After D2: interviewed five education professors on my own</li>
         <li>D3: designed and built the whole Figma prototype, three hubs and about 40 overlays</li>
         <li>D3: heuristic evaluation of lecture setup, checkpoint planning, the review reminder and the bookmark drawer <span class="mine">Mine</span></li>
+        <li>D4: turned the design into a working browser prototype for both roles</li>
+        <li>D4: moderated a student think-aloud and an HCI expert evaluation, then transcribed, translated and analysed both <span class="mine">Mine</span></li>
       </ul>
     </div>
     <div>
@@ -336,7 +340,7 @@ img{max-width:100%}
         <li>Further D1 observations and interviews</li>
         <li>Affinity diagram and question journey map</li>
         <li>Three of the four D3 inspections: two cognitive walkthroughs and the instructor-screen heuristic review</li>
-        <li>Writing the D1–D3 reports together</li>
+        <li>Writing the D1–D4 reports together</li>
       </ul>
     </div>
   </div>
@@ -453,8 +457,8 @@ img{max-width:100%}
     <div class="tl"><span class="when">Sep 2026 · D1</span><b>Research</b><p>Observations, interviews, affinity diagram, journey map</p></div>
     <div class="tl"><span class="when">D2</span><b>Concepts</b><p>Three alternatives; combined parking lot with red/green feedback</p></div>
     <div class="tl"><span class="when">After D2</span><b>Experts</b><p>I interviewed five education professors about the direction</p></div>
-    <div class="tl now"><span class="when">Nov 2026 · D3</span><b>Prototype</b><p>Bookmark-then-ask flow in Figma, then four inspections</p></div>
-    <div class="tl"><span class="when">Next</span><b>Test</b><p>Think-aloud with students, walkthrough with an instructor</p></div>
+    <div class="tl"><span class="when">Nov 2026 · D3</span><b>Prototype</b><p>Bookmark-then-ask flow in Figma, then four inspections</p></div>
+    <div class="tl now"><span class="when">Dec 2026 · D4</span><b>Test</b><p>Working web build; a student think-aloud and an expert session</p></div>
   </div>
   <div class="plate">
     <div class="plate-top"><span class="fig">FIG. 07</span><h3>What changed between D2 and D3</h3></div>
@@ -1000,15 +1004,85 @@ img{max-width:100%}
   </div>
 </section>
 
+<!-- D4 -->
+<section aria-labelledby="s-build">
+  <div class="sec-head">
+    <p class="eyebrow">D4 · Working prototype</p>
+    <h2 id="s-build">Two workspaces, one learning loop</h2>
+    <p>For D4 I rebuilt the Figma design as a browser prototype that people could actually use. During class the slides stay in front and one click saves the slide and time. After class the parking lot is home, and reviewing, drafting, choosing an audience, reading a reply and choosing a next step all open on top of it.</p>
+  </div>
+  <figure class="plate">
+    <div class="plate-top"><span class="fig">FIG. 25</span><h3>One surface per moment of the course</h3></div>
+    <div class="plate-body" style="padding:0"><img src="/projects/hci/d4/fig-workspaces.png" alt="Diagram of the during-class slide workspace and the after-class parking-lot workspace, with overlays for review, draft, audience, reply and next step." loading="lazy" style="display:block;width:100%;height:auto"></div>
+    <figcaption class="plate-note">The overlays keep the student in place instead of sending them through separate pages.</figcaption>
+  </figure>
+  <div class="screens">
+    <figure class="wide"><img src="/projects/hci/d4/screen-during-class.jpg" alt="During-class slide view with a Bookmark this moment button" loading="lazy"><figcaption><b>Student · in class</b>The slide stays in front. One click saves the moment; a quick reason is optional.</figcaption></figure>
+    <figure class="wide"><img src="/projects/hci/d4/screen-parking-lot.jpg" alt="After-class parking lot with question cars sorted by topic" loading="lazy"><figcaption><b>Student · after class</b>The parking lot: shared questions as cars, sorted by topic, with status.</figcaption></figure>
+    <figure><img src="/projects/hci/d4/ui-my-bookmarks.jpg" alt="My bookmarks drawer" loading="lazy"><figcaption><b>Bookmarks</b>Each saved moment keeps its slide, time and reason.</figcaption></figure>
+    <figure><img src="/projects/hci/d4/ui-review-moment.jpg" alt="Review a saved moment with a private draft" loading="lazy"><figcaption><b>Review</b>The slide beside the draft, which stays private until shared.</figcaption></figure>
+    <figure><img src="/projects/hci/d4/ui-who-can-see.jpg" alt="Who can see this question" loading="lazy"><figcaption><b>Audience</b>Each option says exactly who sees what.</figcaption></figure>
+    <figure><img src="/projects/hci/d4/ui-answered-question.jpg" alt="Answered question" loading="lazy"><figcaption><b>Answered</b>The car changes state when the instructor replies.</figcaption></figure>
+    <figure><img src="/projects/hci/d4/ui-response.jpg" alt="Instructor reply in the question thread" loading="lazy"><figcaption><b>Reply</b>The answer sits in the question's thread, with its slide.</figcaption></figure>
+    <figure><img src="/projects/hci/d4/ui-next-step.jpg" alt="Choose a next step" loading="lazy"><figcaption><b>Next step</b>I can explain it, I need practice, or I'm still confused.</figcaption></figure>
+    <figure><img src="/projects/hci/d4/ui-resolve.jpg" alt="Resolve the question" loading="lazy"><figcaption><b>Resolve</b>The student, not the instructor, decides when it's settled.</figcaption></figure>
+  </div>
+  <p class="subhead">Instructor</p>
+  <div class="screens">
+    <figure class="wide"><img src="/projects/hci/d4/screen-instructor-lot.jpg" alt="Instructor view of the parking lot" loading="lazy"><figcaption><b>Instructor · lot</b>Questions grouped by topic, with bookmarks shown only as opt-in counts per slide.</figcaption></figure>
+    <figure><img src="/projects/hci/d4/ui-insights.jpg" alt="Instructor insights" loading="lazy"><figcaption><b>Insights</b>Counts per slide, not comprehension scores.</figcaption></figure>
+    <figure><img src="/projects/hci/d4/ui-group-respond.jpg" alt="Respond to a group of questions" loading="lazy"><figcaption><b>Group reply</b>Original wording kept; one reply can cover several students.</figcaption></figure>
+    <figure><img src="/projects/hci/d4/ui-preview.jpg" alt="Preview reply before publishing" loading="lazy"><figcaption><b>Preview</b>The instructor sees the reply as students will before it goes out.</figcaption></figure>
+  </div>
+  <figure class="plate">
+    <div class="plate-top"><span class="fig">FIG. 26</span><h3>Who sees what, at each state</h3></div>
+    <div class="plate-body" style="padding:0"><img src="/projects/hci/d4/fig-states.png" alt="Diagram of question states from private draft to anonymous or named question, answered and resolved, showing what classmates and the instructor can see." loading="lazy" style="display:block;width:100%;height:auto"></div>
+    <figcaption class="plate-note">Classmates see topics and statuses, never another student’s text.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="s-d4eval">
+  <div class="sec-head">
+    <p class="eyebrow">D4 · Evaluation</p>
+    <h2 id="s-d4eval">Testing it with people</h2>
+    <p>D3 inspected the Figma file. For D4 I moderated two sessions on the browser build: a 30-minute think-aloud with a lecture-course student who rarely raises a hand, and a 46-minute session with a second-year MS HCI student acting as expert evaluator across both roles, with an error sheet, a seven-item questionnaire and an interview.</p>
+  </div>
+  <figure class="plate">
+    <div class="plate-top"><span class="fig">FIG. 27</span><h3>Evaluation plan</h3></div>
+    <div class="plate-body" style="padding:0"><img src="/projects/hci/d4/fig-evalplan.png" alt="Evaluation plan with the student think-aloud and the expert session, their tasks and measures." loading="lazy" style="display:block;width:100%;height:auto"></div>
+    <figcaption class="plate-note">Both sessions were moderated, recorded, transcribed and translated by me.</figcaption>
+  </figure>
+  <figure class="plate">
+    <div class="plate-top"><span class="fig">FIG. 28</span><h3>Capture was easy. Finding the reply was not.</h3></div>
+    <div class="plate-body" style="padding:0"><img src="/projects/hci/d4/fig-scorecard.png" alt="Task ease ratings, errors and expert questionnaire results." loading="lazy" style="display:block;width:100%;height:auto"></div>
+    <figcaption class="plate-note">Single evaluator ratings, not a standardized usability score.</figcaption>
+  </figure>
+  <figure class="plate">
+    <div class="plate-top"><span class="fig">FIG. 29</span><h3>Feeling safe is not the same as understanding</h3></div>
+    <div class="plate-body" style="padding:0"><img src="/projects/hci/d4/fig-audience.png" alt="Comparison of what the student believed each audience option showed and what the interface actually showed." loading="lazy" style="display:block;width:100%;height:auto"></div>
+    <figcaption class="plate-note">The student rated privacy as protected, yet thought classmates could read the anonymous question.</figcaption>
+  </figure>
+  <figure class="plate">
+    <div class="plate-top"><span class="fig">FIG. 30</span><h3>Each method showed a different layer</h3></div>
+    <div class="plate-body" style="padding:0"><img src="/projects/hci/d4/fig-methods.png" alt="Comparison of what inspection, think-aloud, expert review and faculty input each revealed." loading="lazy" style="display:block;width:100%;height:auto"></div>
+    <figcaption class="plate-note">Inspection predicted the audience problem; the think-aloud showed it happening behind a “very easy” rating.</figcaption>
+  </figure>
+</section>
+
 <!-- Next -->
 <section aria-labelledby="s-next">
   <div class="sec-head">
     <p class="eyebrow">Next</p>
-    <h2 id="s-next">Fix the labels, test the concept</h2>
-    <p>Feedback and wording problems are cheap to fix and need no user data. The metaphor, the role of AI and the anonymous default need real students before we change them.</p>
+    <h2 id="s-next">Five refinements, then a bigger round</h2>
+    <p>D4 ranked five refinements by their effect on the core loop. They are proposed, not yet built or retested. One student and one expert cannot show how common these problems are, so the next round needs more students, practicing instructors and TAs, a short lecture trial and a delayed return visit.</p>
   </div>
+  <figure class="plate">
+    <div class="plate-top"><span class="fig">FIG. 31</span><h3>Five refinements, ranked</h3></div>
+    <div class="plate-body" style="padding:0"><img src="/projects/hci/d4/fig-priorities.png" alt="Ranked table of five refinements: replies in context, sharing audience, naming help by purpose, concrete next steps, lighter instructor workload." loading="lazy" style="display:block;width:100%;height:auto"></div>
+    <figcaption class="plate-note">Ranked by effect on the core loop.</figcaption>
+  </figure>
   <div class="plate">
-    <div class="plate-top"><span class="fig">FIG. 25</span><h3>Plan for the next round</h3></div>
+    <div class="plate-top"><span class="fig">FIG. 32</span><h3>What D3 planned before testing</h3></div>
     <div class="plate-body">
       <div class="road">
         <div>
@@ -1049,7 +1123,7 @@ img{max-width:100%}
   </div>
 
   <div class="plate">
-    <div class="plate-top"><span class="fig">FIG. 26</span><h3>Assumptions to test, and what we won't build</h3></div>
+    <div class="plate-top"><span class="fig">FIG. 33</span><h3>Assumptions to test, and what we won't build</h3></div>
     <div class="plate-body">
       <div class="grid g2">
         <div class="voice">
@@ -1083,8 +1157,8 @@ img{max-width:100%}
 <section aria-labelledby="s-screens">
   <div class="sec-head">
     <p class="eyebrow">Prototype</p>
-    <h2 id="s-screens">Key screens</h2>
-    <p>Low-fidelity Figma frames, 1440 px wide, with sample data from a Week 8 machine-learning lecture on optimization.</p>
+    <h2 id="s-screens">D3 Figma screens</h2>
+    <p>The D3 low-fidelity Figma frames, 1440 px wide, with sample data from a Week 8 machine-learning lecture on optimization.</p>
   </div>
   <p class="subhead">Student</p>
   <div class="screens">
@@ -1109,8 +1183,8 @@ img{max-width:100%}
 </section>
 
 <div class="foot">
-  <p>Team Google Scholars, CS 6750 Human-Computer Interaction, Georgia Tech, Fall 2026. Diagrams drawn from the D1–D3 reports, the D3 prototype specification and overview, and the team's Figma file.</p>
-  <p>The prototype uses sample data and scripted interactions. It is not a working classroom system, and no usability outcomes with real students have been measured yet.</p>
+  <p>Team Google Scholars, CS 6750 Human-Computer Interaction, Georgia Tech, Fall 2026. Diagrams drawn from the D1–D4 reports, the D3 prototype specification, the team's Figma file and my D4 session notes. Faculty and participants are not named.</p>
+  <p>The prototype uses sample data and scripted interactions. It is not a working classroom system. D4 tested it with one student and one expert; those sessions show problems, not how common they are.</p>
 </div>
 
 </div>
