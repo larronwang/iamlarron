@@ -323,7 +323,7 @@ export const MEDIUM_PROJECTS: Project[] = [
   {
     id: 'm-calendar',
     title: 'Yiyang’s Calendar',
-    category: 'Georgia Tech UI Software Course · Individual Project',
+    category: 'Georgia Tech CS 6456 User Interface Software · Individual Project',
     description: 'A desktop calendar you can drag, draw on and flip like paper.',
     fullDescription: 'Yiyang’s Calendar is a Java Swing desktop calendar built up over a semester of assignments, from an empty window with controls to custom-painted day and month views, stroke gestures and an interactive page-turn animation. Every view is drawn by hand in Java2D rather than assembled from stock components, so each interaction (dragging out a new event, moving one, drawing a check mark to tag it, pulling a page across to change the month) had to be designed, hit-tested and painted from scratch.',
     imageUrl: '/projects/calendar/cover.jpg',
