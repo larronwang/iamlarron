@@ -14,11 +14,11 @@ const compiled = ts.transpileModule(source, {
 const module = { exports: {} };
 runInNewContext(compiled, { module, exports: module.exports });
 const { ALL_PROJECTS, KEY_PROJECTS, LARGE_PROJECTS, MEDIUM_PROJECTS, PROJECT_GROUPS } = module.exports;
-const newIds = ['l-same-table', 'l-the-pass', 'l-classroom', 'm-calendar'];
+const newIds = ['l-same-table', 'l-the-pass', 'l-classroom', 'm-calendar', 'm-snapshot'];
 const mediumNewIds = ['l-same-table', 'l-the-pass'];
 
 test('all 14 original projects remain; Question Parking Lot leads the large tier', () => {
-  assert.equal(ALL_PROJECTS.length, 19);
+  assert.equal(ALL_PROJECTS.length, 20);
   assert.deepEqual(Array.from(MEDIUM_PROJECTS.slice(0, 2), p => p.id), mediumNewIds);
   assert.deepEqual(Array.from(KEY_PROJECTS, p => p.id), ['l-classroom', 'l1', 'l2', 'l-last-atlas', 'l3', 'l4']);
   assert.equal(LARGE_PROJECTS.length, 6);
@@ -97,4 +97,15 @@ test('the calendar project credits the $1 recognizer and uses every image', () =
   assert.match(cal.caseStudy.map(s => s.body).join(' '), /Wobbrock, Wilson and Li/);
   const used = cal.gallery.flatMap(s => Array.from(s.images));
   assert.equal(used.slice().sort((a, b) => a - b).join(','), cal.schematicImages.map((_, i) => i).join(','));
+});
+
+test('Snapshot credits the team, uses every image and has no play link yet', () => {
+  const snap = ALL_PROJECTS.find(p => p.id === 'm-snapshot');
+  assert.ok(snap, 'Snapshot exists');
+  assert.match(snap.role, /Team of 8/);
+  assert.ok(snap.caseStudy.some(s => s.heading === 'Team and credits'));
+  assert.equal(snap.externalUrl, undefined);
+  const used = new Set(snap.gallery.flatMap(g => g.images));
+  snap.schematicImages.forEach((_, i) => assert.ok(used.has(i), `image ${i} is in the gallery`));
+  assert.equal(snap.imageCaptions.length, snap.schematicImages.length);
 });
