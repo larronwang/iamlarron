@@ -13,6 +13,9 @@ export interface Project {
   videoUrl?: string; // Optional YouTube or video link
   videoLabel?: string; // Custom label for the video section
   videoPosition?: 'before' | 'after'; // Whether to show video before or after schematics
+  videoPoster?: string; // Optional still shown before a self-hosted video plays
+  videoCaption?: string; // Optional caption beside the play icon under the video
+  extraVideos?: { label: string; url: string; poster?: string; caption?: string }[]; // Further self-hosted videos shown under the main one
   downloadUrl?: string; // Optional download link
   externalUrl?: string; // Generic external link (e.g., "View", "Demo")
   externalUrlLabel?: string; // Label for the external link button

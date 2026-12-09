@@ -536,6 +536,14 @@ export const SMALL_PROJECTS: Project[] = [
     role: "3D Modeler",
     designAdvisor: "Yin Bing",
     displaySize: 'small',
+    videoUrl: '/projects/return-to-the-north/video-1.mp4',
+    videoPoster: '/projects/return-to-the-north/video-1-poster.jpg',
+    videoLabel: 'Introduction Video · Part 1',
+    videoCaption: 'Introduction video · 4:20 · No sound',
+    videoPosition: 'before',
+    extraVideos: [
+      { label: 'Introduction Video · Part 2', url: '/projects/return-to-the-north/video-2.mp4', poster: '/projects/return-to-the-north/video-2-poster.jpg', caption: 'Introduction video · 1:38 · With sound' }
+    ],
     schematicImages: [
       "https://i.imgur.com/keQZ0sW.png",
       "https://i.imgur.com/aTUKwip.jpeg"

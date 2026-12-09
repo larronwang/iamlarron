@@ -179,6 +179,31 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({
   const embedUrl = videoId ? `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&enablejsapi=1` : null;
   const isDirectVideo = project.videoUrl?.match(/\.(mp4|webm|ogg)$/i);
 
+  const ExtraVideos = () => (
+    project.extraVideos && project.extraVideos.length > 0 ? (
+      <div className="w-full bg-white pb-[10vh]">
+        {project.extraVideos.map(video => (
+          <div key={video.url} className="max-w-[85vw] mx-auto mb-[8vh] last:mb-0">
+            <div className="pb-[4vh] text-center">
+              <h3 className="text-[10px] md:text-xs font-bold uppercase tracking-[0.4em] text-black">{video.label}</h3>
+            </div>
+            <div className="relative aspect-video w-full bg-zinc-900 overflow-hidden border border-gray-100 shadow-sm transition-all duration-700 hover:shadow-2xl">
+              <video className="absolute inset-0 w-full h-full object-contain bg-black" controls playsInline preload="metadata" poster={video.poster} src={video.url} />
+            </div>
+            {video.caption && (
+              <div className="mt-[3vh] flex items-center gap-3 px-2">
+                <div className="p-1.5 bg-black text-white rounded-full">
+                  <Play className="w-3 h-3 md:w-4 md:h-4 fill-current" />
+                </div>
+                <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500">{video.caption}</p>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    ) : null
+  );
+
   const VideoShowcase = () => (
     (embedUrl || isDirectVideo) ? (
       <div className="w-full bg-white pb-[10vh]">
@@ -192,7 +217,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({
                   {embedUrl ? (
                     <iframe className="absolute inset-0 w-full h-full" src={embedUrl} title="Showcase" frameBorder="0" allowFullScreen loading="lazy"></iframe>
                   ) : (
-                    <video className="absolute inset-0 w-full h-full object-contain bg-black" controls playsInline src={project.videoUrl} />
+                    <video className="absolute inset-0 w-full h-full object-contain bg-black" controls playsInline preload="metadata" poster={project.videoPoster} src={project.videoUrl} />
                   )}
               </div>
               <div className="mt-[4vh] flex flex-col md:flex-row md:items-start justify-between gap-6 px-2">
@@ -202,7 +227,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({
                             <Play className="w-3 h-3 md:w-4 md:h-4 fill-current" />
                         </div>
                         <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500">
-                            {project.title === 'GRUMPIES' ? 'Gameplay Highlights' : 'Live Demo'}
+                            {project.videoCaption ?? (project.title === 'GRUMPIES' ? 'Gameplay Highlights' : 'Live Demo')}
                         </p>
                     </div>
                     {project.downloadUrl && (
@@ -348,7 +373,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({
             </div>
         </div>
 
-        {project.videoPosition === 'before' && <VideoShowcase />}
+        {project.videoPosition === 'before' && <><VideoShowcase /><ExtraVideos /></>}
 
         {project.caseStudy && (
           <section aria-label="Project process" className="max-w-[85vw] md:max-w-6xl mx-auto py-[8vh]">
@@ -424,7 +449,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({
             )}
         </div>
 
-        {(project.videoPosition === 'after' || !project.videoPosition) && <VideoShowcase />}
+        {(project.videoPosition === 'after' || !project.videoPosition) && <><VideoShowcase /><ExtraVideos /></>}
 
         {/* Proportional Navigation Footer */}
         <div className="flex flex-col md:flex-row border-t border-gray-100 min-h-[30vh]">
