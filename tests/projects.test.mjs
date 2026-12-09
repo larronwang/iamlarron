@@ -99,12 +99,13 @@ test('the calendar project credits the $1 recognizer and uses every image', () =
   assert.equal(used.slice().sort((a, b) => a - b).join(','), cal.schematicImages.map((_, i) => i).join(','));
 });
 
-test('Snapshot credits the team, uses every image and has no play link yet', () => {
+test('Snapshot credits the team, uses every image and links its web build', () => {
   const snap = ALL_PROJECTS.find(p => p.id === 'm-snapshot');
   assert.ok(snap, 'Snapshot exists');
   assert.match(snap.role, /Team of 8/);
   assert.ok(snap.caseStudy.some(s => s.heading === 'Team and credits'));
-  assert.equal(snap.externalUrl, undefined);
+  assert.equal(snap.externalUrl, '/play/snapshot/index.html');
+  assert.ok(existsSync(new URL('../public/play/snapshot/index.pck', import.meta.url)), 'web build is in public/');
   const used = new Set(snap.gallery.flatMap(g => g.images));
   snap.schematicImages.forEach((_, i) => assert.ok(used.has(i), `image ${i} is in the gallery`));
   assert.equal(snap.imageCaptions.length, snap.schematicImages.length);
