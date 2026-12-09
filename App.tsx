@@ -8,7 +8,13 @@ import { KEY_PROJECTS, MINOR_PROJECTS, ABOUT_DATA, PROJECT_GROUPS } from './cons
 import { Project } from './types.ts';
 import { Mail } from 'lucide-react';
 
-const ALL_PROJECTS: Project[] = [...KEY_PROJECTS, ...MINOR_PROJECTS];
+const UNORDERED_PROJECTS: Project[] = [...KEY_PROJECTS, ...MINOR_PROJECTS];
+// Deck, index and next/previous all follow the discipline groups, in their listed order
+const GROUPED_IDS = PROJECT_GROUPS.flatMap(group => group.ids);
+const ALL_PROJECTS: Project[] = [
+  ...GROUPED_IDS.map(id => UNORDERED_PROJECTS.find(p => p.id === id)).filter((p): p is Project => Boolean(p)),
+  ...UNORDERED_PROJECTS.filter(p => !GROUPED_IDS.includes(p.id)),
+];
 
 // Loading Screen Component
 const LoadingScreen: React.FC<{ progress: number; isFinished: boolean }> = ({ progress, isFinished }) => {
@@ -167,6 +173,7 @@ const App: React.FC = () => {
                   projects={ALL_PROJECTS} 
                   onProjectClick={handleOpenProject}
                   featuredIds={featuredIds}
+                  groups={PROJECT_GROUPS}
               />
           </div>
         </section>

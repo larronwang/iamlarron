@@ -11,6 +11,8 @@ interface Project3DDeckProps {
   // Added featuredIds to interface to fix the reported TypeScript error in App.tsx
   featuredIds?: string[];
   className?: string;
+  // Discipline groups: a small gap separates the covers of one group from the next
+  groups?: { id: string; ids: string[] }[];
 }
 
 const Project3DDeck: React.FC<Project3DDeckProps> = ({ 
@@ -18,7 +20,8 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
   onProjectClick, 
   // Destructured featuredIds from props to match the caller's usage
   featuredIds = [],
-  className = ""
+  className = "",
+  groups = []
 }) => {
   const deckId = `deck-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -37,6 +40,9 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
   const getActivePushDistance = () => (hoveredProject ? 420 : 0);
 
   const activePushDistance = getActivePushDistance() * scale;
+
+  const groupOf = (id: string) => groups.findIndex(group => group.ids.includes(id));
+  const groupGap = 250;
 
   return (
     <div ref={containerRef} className={`w-full h-full min-h-0 ${className} flex flex-col`}>
@@ -99,7 +105,7 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
       `}</style>
 
       <div aria-label="Project gallery" className={`${deckId}-container w-full flex-1 min-h-0 overflow-auto no-scrollbar flex`}>
-        <div className="flex items-end px-6 sm:px-10 pb-4 pt-8 mx-auto min-h-full" style={{ transformStyle: 'preserve-3d' }}>
+        <div className="flex items-end px-6 sm:px-10 pb-20 pt-8 mx-auto min-h-full" style={{ transformStyle: 'preserve-3d' }}>
           {projects.map((project, index) => {
             const r1 = seededRandom(index * 7 + 1);
             const r2 = seededRandom(index * 3 + 2);
@@ -119,7 +125,8 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
             const baseRotX = (r3 * 4 - 2);
             const baseRotZ = (r1 * 2 - 1);
 
-            const marginLeft = index === 0 ? 0 : baseMargin * scale;
+            const startsGroup = index > 0 && groupOf(project.id) !== groupOf(projects[index - 1].id);
+            const marginLeft = index === 0 ? 0 : (baseMargin + (startsGroup ? groupGap : 0)) * scale;
 
             const isHovered = hoveredIndex === index;
             const isLeft = hoveredIndex !== null && index < hoveredIndex;

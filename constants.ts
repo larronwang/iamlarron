@@ -632,7 +632,7 @@ export const MINOR_PROJECTS = [...MEDIUM_PROJECTS, ...SMALL_PROJECTS];
 
 // Groups for the spread-out project index below the album deck
 export const PROJECT_GROUPS: { id: string; label: string; ids: string[] }[] = [
-  { id: 'hci', label: 'HCI & Interaction', ids: ['l-classroom', 'l1', 'm-calendar', 'm1', 'l-same-table', 's0'] },
-  { id: 'games', label: 'Games', ids: ['l2', 'l-last-atlas', 'l3', 'l-the-pass', 'm-snapshot'] },
+  { id: 'hci', label: 'HCI & Interaction', ids: ['l-classroom', 'l1', 'm-calendar', 'l-same-table', 'm1', 's0'] },
+  { id: 'games', label: 'Games', ids: ['l-the-pass', 'l2', 'l-last-atlas', 'l3', 'm-snapshot'] },
   { id: 'architecture', label: 'Architecture', ids: ['l4', 'm2', 'm3', 'm4', 's1', 's2', 's3', 's4', 's5'] },
 ];
