@@ -42,7 +42,10 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
   const activePushDistance = getActivePushDistance() * scale;
 
   const groupOf = (id: string) => groups.findIndex(group => group.ids.includes(id));
-  const groupGap = 250;
+  // Covers right of centre are more foreshortened, so later gaps need less space to look the same
+  const groupGaps = [285, 180];
+  const boundaryIndex = (index: number) =>
+    projects.slice(1, index + 1).filter((p, i) => groupOf(p.id) !== groupOf(projects[i].id)).length - 1;
 
   return (
     <div ref={containerRef} className={`w-full h-full min-h-0 ${className} flex flex-col`}>
@@ -126,7 +129,7 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
             const baseRotZ = (r1 * 2 - 1);
 
             const startsGroup = index > 0 && groupOf(project.id) !== groupOf(projects[index - 1].id);
-            const marginLeft = index === 0 ? 0 : (baseMargin + (startsGroup ? groupGap : 0)) * scale;
+            const marginLeft = index === 0 ? 0 : (baseMargin + (startsGroup ? (groupGaps[boundaryIndex(index)] ?? groupGaps[groupGaps.length - 1]) : 0)) * scale;
 
             const isHovered = hoveredIndex === index;
             const isLeft = hoveredIndex !== null && index < hoveredIndex;
