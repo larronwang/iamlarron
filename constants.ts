@@ -873,9 +873,38 @@ export const SMALL_PROJECTS: Project[] = [
     designAdvisor: "Di Wang",
     displaySize: 'small',
     schematicImages: [
-      "https://i.imgur.com/zOdjfAC.jpeg",
-      "https://i.imgur.com/StNyy8f.png",
-      "https://i.imgur.com/1gxqAC3.png"
+      '/projects/duchamp/model-long.jpg',
+      '/projects/duchamp/model.jpg',
+      '/projects/duchamp/model-detail.jpg',
+      '/projects/duchamp/garden-corridor.jpg',
+      '/projects/duchamp/stairs.jpg',
+      '/projects/duchamp/lobby.jpg',
+      '/projects/duchamp/courtyard-pool.jpg',
+      '/projects/duchamp/cafe.jpg',
+      '/projects/duchamp/model-void.jpg',
+      '/projects/duchamp/model-view.jpg',
+      '/projects/duchamp/original-board.jpg'
+    ],
+    imageCaptions: [
+      'Study model: a long gallery bridge links the small square pavilion to the main building.',
+      'The main building: curved roofs, tilted walls and borrowed shapes.',
+      'Model detail: volumes cut and joined like found objects.',
+      'A grass corridor between a curved white wall and a brick wall.',
+      'The stair hall, lit from above.',
+      'The lobby looks out to the water court.',
+      'The water court between the galleries.',
+      'The café along the garden.',
+      'Model: a narrow void between the gallery walls.',
+      'Model: looking through the building at eye level.',
+      'The original board, as submitted in 2023.'
+    ],
+    gallery: [
+      { layout: 'image-left', images: [0], imageSpan: 7, kicker: 'Concept', title: 'A readymade building', text: 'Duchamp took ordinary objects and declared them art. This art center does the same with its neighbourhood: shapes taken from the surrounding buildings, such as arches, gables and curved roofs, are cut out, recombined and placed into new volumes.' },
+      { layout: 'row', images: [1, 2], kicker: 'Form', title: 'Borrowed shapes, new order', text: 'Each gallery is a simple box that has been cut by a found shape. The result is a building that feels familiar from the street but strange from inside.' },
+      { layout: 'row', images: [3, 4], kicker: 'Space', title: 'Walls that bend overhead', text: 'Curved walls lean over narrow paths, and light falls in from above. Walking through the galleries is part of looking at the art.' },
+      { layout: 'row', images: [5, 6, 7], kicker: 'Light and water', title: 'Places to pause', text: 'Between the galleries are a water court, a lobby that looks onto it, and a café along the garden.' },
+      { layout: 'row', images: [8, 9], kicker: 'Model', title: 'Inside the model', text: 'Photographs taken inside the model at eye level, used to test light and depth before rendering.' },
+      { layout: 'image-left', images: [10], imageSpan: 4, kicker: 'Archive', title: 'The original board', text: 'This is the board as submitted in 2023: concept, site, plans, elevations, sections, exploded axonometric and renderings.' }
     ]
   },
   {
