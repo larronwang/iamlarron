@@ -680,6 +680,9 @@ export const MEDIUM_PROJECTS: Project[] = [
     displaySize: 'medium',
     schematicImages: [
       '/projects/onsen/exterior.jpg',
+      '/projects/onsen/concept-diagram.jpg',
+      '/projects/onsen/fig-paths.png',
+      '/projects/onsen/geometry-extraction.jpg',
       '/projects/onsen/light-well.jpg',
       '/projects/onsen/pool-window.jpg',
       '/projects/onsen/pool-light.jpg',
@@ -690,6 +693,9 @@ export const MEDIUM_PROJECTS: Project[] = [
     ],
     imageCaptions: [
       'The bathhouse across the reflecting pool, a long ramp rising from the water garden.',
+      'Concept diagram: from the film’s idea of choice to different paths and different endings in space.',
+      'Schematic: two forks, four different baths.',
+      'Geometry extraction: the structure of the film’s branching story turned into plan diagrams.',
       'A narrow passage opens into a lone pool under a light well.',
       'Through the glass: the main pool and the stairs that lead down into it.',
       'Daylight falls across the water from a high slit.',
@@ -699,12 +705,15 @@ export const MEDIUM_PROJECTS: Project[] = [
       'The original competition board from 2023, as it was submitted.'
     ],
     gallery: [
-      { layout: 'image-left', images: [0], imageSpan: 6, kicker: 'Concept', title: 'A small choice, a different evening', text: 'The Butterfly Effect is about how one small choice changes everything after it. Here that idea becomes a hot spring: at each turn, a different path leads to a different pool, a different light and a different mood. It is a place for people who have just moved to Beijing to put the day down for a while.' },
-      { layout: 'row', images: [1, 2, 3], kicker: 'Paths', title: 'Every route ends in different water', text: 'Some paths lead to a single quiet pool under a light well. Others open onto a shared pool seen through glass, or a dim hall where sunlight cuts across the water.' },
-      { layout: 'image-right', images: [4], imageSpan: 5, kicker: 'Rest', title: 'Between the baths', text: 'A long lounge runs along the water. Light comes through deep stone fins, and the floor steps up into places to sit.' },
-      { layout: 'wide', images: [5], kicker: 'Model', title: 'Folded roofs around a courtyard', text: 'The study model shows the ring of halls around the central court and the ramp that slopes down to the ground.' },
-      { layout: 'wide', images: [6], kicker: 'Drawings', title: 'The Reality of Life' },
-      { layout: 'image-left', images: [7], imageSpan: 4, kicker: 'Archive', title: 'The original board', text: 'This is the board exactly as it was submitted in 2023, with the full drawing set: section, site plan, floor plans, elevations and exploded axonometrics.' }
+      { layout: 'image-left', images: [0], imageSpan: 6, kicker: 'Brief', title: 'A bath at the end of the day', text: 'Tiantongyuan, on the northern edge of Beijing, is home to many young people who came to the city for work. They leave at sunrise and come home after dark. This small hot spring house gives them a place to put the day down: bathing is one of the few activities that returns body and mind to an easy, natural state.' },
+      { layout: 'wide', images: [1], kicker: 'The Butterfly Effect', title: 'One small choice changes everything after it', text: 'In the film, each decision sends the hero into a different life. The design borrows that structure. Walking through the bathhouse, visitors keep choosing between paths, and each choice leads to a different bath, a different light and a different ending to the evening.' },
+      { layout: 'wide', images: [2], kicker: 'Paths', title: 'Every choice, a different bath' },
+      { layout: 'wide', images: [3], kicker: 'Method', title: 'From story to plan', text: 'The branching scenes of the film were reduced to simple geometry: clusters, links and splitting lines. These were then turned into the plan, so the building itself is laid out like a story with many endings.' },
+      { layout: 'row', images: [4, 5, 6], kicker: 'Endings', title: 'Every route ends in different water', text: 'Some paths lead to a single quiet pool under a light well. Others open onto a shared pool seen through glass, or a dim hall where sunlight cuts across the water.' },
+      { layout: 'image-right', images: [7], imageSpan: 5, kicker: 'Rest', title: 'Between the baths', text: 'A long lounge runs along the water. Light comes through deep stone fins, and the floor steps up into places to sit.' },
+      { layout: 'wide', images: [8], kicker: 'Model', title: 'Folded roofs around a courtyard', text: 'The study model shows the ring of halls around the central court and the ramp that slopes down to the ground.' },
+      { layout: 'wide', images: [9], kicker: 'Drawings', title: 'The Reality of Life' },
+      { layout: 'image-left', images: [10], imageSpan: 4, kicker: 'Archive', title: 'The original board', text: 'This is the board exactly as it was submitted in 2023, with the full drawing set: section, site plan, floor plans, elevations and exploded axonometrics.' }
     ]
   },
   {
@@ -874,6 +883,8 @@ export const SMALL_PROJECTS: Project[] = [
     displaySize: 'small',
     schematicImages: [
       '/projects/duchamp/model-long.jpg',
+      '/projects/duchamp/fig-readymade.png',
+      '/projects/duchamp/fig-geometry.png',
       '/projects/duchamp/model.jpg',
       '/projects/duchamp/model-detail.jpg',
       '/projects/duchamp/garden-corridor.jpg',
@@ -887,6 +898,8 @@ export const SMALL_PROJECTS: Project[] = [
     ],
     imageCaptions: [
       'Study model: a long gallery bridge links the small square pavilion to the main building.',
+      'Concept: Duchamp’s readymade steps, repeated with the shapes of the city.',
+      'Geometry extraction: found shapes cut out of plain gallery boxes.',
       'The main building: curved roofs, tilted walls and borrowed shapes.',
       'Model detail: volumes cut and joined like found objects.',
       'A grass corridor between a curved white wall and a brick wall.',
@@ -899,12 +912,14 @@ export const SMALL_PROJECTS: Project[] = [
       'The original board, as submitted in 2023.'
     ],
     gallery: [
-      { layout: 'image-left', images: [0], imageSpan: 7, kicker: 'Concept', title: 'A readymade building', text: 'Duchamp took ordinary objects and declared them art. This art center does the same with its neighbourhood: shapes taken from the surrounding buildings, such as arches, gables and curved roofs, are cut out, recombined and placed into new volumes.' },
-      { layout: 'row', images: [1, 2], kicker: 'Form', title: 'Borrowed shapes, new order', text: 'Each gallery is a simple box that has been cut by a found shape. The result is a building that feels familiar from the street but strange from inside.' },
-      { layout: 'row', images: [3, 4], kicker: 'Space', title: 'Walls that bend overhead', text: 'Curved walls lean over narrow paths, and light falls in from above. Walking through the galleries is part of looking at the art.' },
-      { layout: 'row', images: [5, 6, 7], kicker: 'Light and water', title: 'Places to pause', text: 'Between the galleries are a water court, a lobby that looks onto it, and a café along the garden.' },
-      { layout: 'row', images: [8, 9], kicker: 'Model', title: 'Inside the model', text: 'Photographs taken inside the model at eye level, used to test light and depth before rendering.' },
-      { layout: 'image-left', images: [10], imageSpan: 4, kicker: 'Archive', title: 'The original board', text: 'This is the board as submitted in 2023: concept, site, plans, elevations, sections, exploded axonometric and renderings.' }
+      { layout: 'image-left', images: [0], imageSpan: 7, kicker: 'Duchamp', title: 'Art made by choosing', text: 'Marcel Duchamp mounted a bicycle wheel on a kitchen stool, hung up a snow shovel and signed a urinal, and called each of them art. These readymades rejected the idea that art must be made by hand or look beautiful. What mattered was the choice, the change of context and the name. This art center for his work takes that attitude as its design method.' },
+      { layout: 'wide', images: [1], kicker: 'Concept', title: 'A readymade building', text: 'Instead of inventing a new form, the design picks shapes that already exist around the site, takes them out of their buildings and places them into a new one. The result belongs to its street and still feels slightly wrong, in the way a readymade does.' },
+      { layout: 'wide', images: [2], kicker: 'Method', title: 'Found shapes, cut into plain boxes', text: 'The neighbourhood has an arcade with round arches and an old church with a pointed window and a gabled front. These outlines are cut out of simple square gallery volumes, and the cut volumes are then lined up along the site.' },
+      { layout: 'row', images: [3, 4], kicker: 'Form', title: 'Borrowed shapes, new order', text: 'Each gallery is a plain box marked by a found shape. From the street the building feels familiar; from inside it feels strange.' },
+      { layout: 'row', images: [5, 6], kicker: 'Space', title: 'Walls that bend overhead', text: 'Curved walls lean over narrow paths, and light falls in from above. Walking through the galleries is part of looking at the art.' },
+      { layout: 'row', images: [7, 8, 9], kicker: 'Light and water', title: 'Places to pause', text: 'Between the galleries are a water court, a lobby that looks onto it, and a café along the garden.' },
+      { layout: 'row', images: [10, 11], kicker: 'Model', title: 'Inside the model', text: 'Photographs taken inside the model at eye level, used to test light and depth before rendering.' },
+      { layout: 'image-left', images: [12], imageSpan: 4, kicker: 'Archive', title: 'The original board', text: 'This is the board as submitted in 2023: concept, site, plans, elevations, sections, exploded axonometric and renderings.' }
     ]
   },
   {
