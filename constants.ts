@@ -619,7 +619,32 @@ export const MEDIUM_PROJECTS: Project[] = [
     designAdvisor: "Ying Zou",
     displaySize: 'medium',
     schematicImages: [
-      "https://i.imgur.com/q4rFMGV.jpeg"
+      '/projects/onsen/exterior.jpg',
+      '/projects/onsen/light-well.jpg',
+      '/projects/onsen/pool-window.jpg',
+      '/projects/onsen/pool-light.jpg',
+      '/projects/onsen/lounge.jpg',
+      '/projects/onsen/model.jpg',
+      'https://i.imgur.com/q4rFMGV.jpeg',
+      '/projects/onsen/original-board.jpg'
+    ],
+    imageCaptions: [
+      'The bathhouse across the reflecting pool, a long ramp rising from the water garden.',
+      'A narrow passage opens into a lone pool under a light well.',
+      'Through the glass: the main pool and the stairs that lead down into it.',
+      'Daylight falls across the water from a high slit.',
+      'The lounge along the water, for resting between baths.',
+      'Study model in basswood and card.',
+      'Presentation board: concept, renderings and floor plans.',
+      'The original competition board from 2023, as it was submitted.'
+    ],
+    gallery: [
+      { layout: 'image-left', images: [0], imageSpan: 6, kicker: 'Concept', title: 'A small choice, a different evening', text: 'The Butterfly Effect is about how one small choice changes everything after it. Here that idea becomes a hot spring: at each turn, a different path leads to a different pool, a different light and a different mood. It is a place for people who have just moved to Beijing to put the day down for a while.' },
+      { layout: 'row', images: [1, 2, 3], kicker: 'Paths', title: 'Every route ends in different water', text: 'Some paths lead to a single quiet pool under a light well. Others open onto a shared pool seen through glass, or a dim hall where sunlight cuts across the water.' },
+      { layout: 'image-right', images: [4], imageSpan: 5, kicker: 'Rest', title: 'Between the baths', text: 'A long lounge runs along the water. Light comes through deep stone fins, and the floor steps up into places to sit.' },
+      { layout: 'wide', images: [5], kicker: 'Model', title: 'Folded roofs around a courtyard', text: 'The study model shows the ring of halls around the central court and the ramp that slopes down to the ground.' },
+      { layout: 'wide', images: [6], kicker: 'Drawings', title: 'The Reality of Life' },
+      { layout: 'image-left', images: [7], imageSpan: 4, kicker: 'Archive', title: 'The original board', text: 'This is the board exactly as it was submitted in 2023, with the full drawing set: section, site plan, floor plans, elevations and exploded axonometrics.' }
     ]
   },
   {
