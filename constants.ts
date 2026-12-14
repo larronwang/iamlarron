@@ -917,9 +917,47 @@ export const SMALL_PROJECTS: Project[] = [
     designAdvisor: "Shanchao Xin",
     displaySize: 'small',
     schematicImages: [
-      "https://i.imgur.com/qOWQpV5.png",
-      "https://i.imgur.com/ykOJXhP.png",
-      "https://i.imgur.com/nD8QsU2.png"
+      '/projects/x-factor/market.jpg',
+      '/projects/x-factor/problem.jpg',
+      '/projects/x-factor/revitalize.jpg',
+      '/projects/x-factor/idea.jpg',
+      '/projects/x-factor/c1.jpg',
+      '/projects/x-factor/c2.jpg',
+      '/projects/x-factor/c3.jpg',
+      '/projects/x-factor/c4.jpg',
+      '/projects/x-factor/plan.jpg',
+      '/projects/x-factor/scene-axo.jpg',
+      '/projects/x-factor/map.jpg',
+      '/projects/x-factor/section.jpg',
+      '/projects/x-factor/board-1.jpg',
+      '/projects/x-factor/board-2.jpg'
+    ],
+    imageCaptions: [
+      'A market day in the village: folding stalls, red stools and a crowd of children.',
+      'Latrines cost too much to build, and the ones that exist are dirty.',
+      'Rural land is scarce, and rural revitalization needs to be taken seriously.',
+      'Stall + toilet + car: a toilet that drives to where it is needed.',
+      'Call the toilet with your phone.',
+      'Unfold it: half toilet, half shop.',
+      'Put several together and they make a square.',
+      'Line them up and they make a street.',
+      'Plan: the curved partition splits the toilet from the shop counter.',
+      'Four carts enclosing a small classroom.',
+      'Across the village: navigation, charging stations, on-call toilets and a large open space for events.',
+      'Scene section: toilets, a shop and a bar along an open-air street.',
+      'Original board 1.',
+      'Original board 2.'
+    ],
+    gallery: [
+      { layout: 'wide', images: [0], kicker: 'Context', title: 'Few toilets, no market space', text: 'Villages in China have two everyday problems: there are too few toilets and the ones that exist are dirty, and there is no proper space for markets or gatherings. X-Factor gives the toilet wheels and a business model, so it can solve both.' },
+      { layout: 'row', images: [1, 2, 3], kicker: 'Story', title: 'Told as a comic', text: 'The board explains the problem as a short comic: latrines are expensive, sanitation is poor, rural land is scarce. The answer combines a market stall, a toilet and a car.' },
+      { layout: 'row', images: [4, 5], kicker: 'How it works', title: 'Call it, then open it', text: 'People call the mobile toilet with their phones, like a ride. When it arrives, the walls fold open: one half stays a closed, private toilet, and the other half becomes a small shop that brings income to the village.' },
+      { layout: 'row', images: [6, 7], kicker: 'Together', title: 'Squares and streets', text: 'One cart is a toilet and a stall. Several carts parked in a ring make a square; parked in a line, they make a street. Fold-out panels become shelves and walls for gatherings and even lessons.' },
+      { layout: 'image-left', images: [8], imageSpan: 5, kicker: 'Plan', title: 'Two halves', text: 'A curved partition divides the cart. On one side is the toilet with its own entrance and ramp; on the other, a counter with a sink and shelves faces outward to customers.' },
+      { layout: 'image-right', images: [9], imageSpan: 6, kicker: 'Scene', title: 'A classroom in the middle', text: 'Four carts with their panels unfolded enclose a small square. Paintings hang on the panels, and a class sits in the middle.' },
+      { layout: 'wide', images: [10], kicker: 'System', title: 'Across the village', text: 'The carts move along village roads, recharge at charging stations, come when called, and gather in an open space when there is a market or a party.' },
+      { layout: 'wide', images: [11], kicker: 'Section', title: 'A street of carts' },
+      { layout: 'row', images: [12, 13], kicker: 'Archive', title: 'The original boards', text: 'The two boards as submitted in 2024.' }
     ]
   },
   {
