@@ -1040,7 +1040,32 @@ export const SMALL_PROJECTS: Project[] = [
     designAdvisor: "Jun Ren",
     displaySize: 'small',
     schematicImages: [
-      "https://i.imgur.com/NUdl02d.jpeg"
+      '/projects/empty-city/axo.jpg',
+      '/projects/empty-city/generation.jpg',
+      '/projects/empty-city/section.jpg',
+      '/projects/empty-city/r-entry.jpg',
+      '/projects/empty-city/r-terrace.jpg',
+      '/projects/empty-city/r-interior.jpg',
+      '/projects/empty-city/model.jpg',
+      '/projects/empty-city/original-board.jpg'
+    ],
+    imageCaptions: [
+      'Exploded axonometric: the roof frame, the screen wall, and the blocks inside it.',
+      'Massing in five steps.',
+      'Section A-A: from the sunken plaza, down to the lower level, and up into the courtyard and dorms.',
+      'The courtyard entrance.',
+      'The terrace above the courtyard pool.',
+      'Inside the central hub.',
+      'Study model: the screen wall wraps the blocks and the central hub.',
+      'The original board, as submitted in 2023.'
+    ],
+    gallery: [
+      { layout: 'image-left', images: [0], imageSpan: 7, kicker: 'Concept', title: 'A walled city', text: 'An apartment building for international students on a university campus in Tianjin. From outside it reads as one calm wall. Inside, it opens into a dense, layered city of dorms, courtyards and shared rooms. The wall is a firm line, but it is there to draw people in, not to keep them out.' },
+      { layout: 'wide', images: [1], kicker: 'Massing', title: 'From one block to a city inside a wall', text: 'A single volume, half sunk into the ground, is split into blocks. The outer wall stays. A hollow hub is placed in the centre, the blocks are tied together by circulation, and the wall and roof frame close the composition.' },
+      { layout: 'wide', images: [2], kicker: 'Sequence', title: 'A story of going in', text: 'You do not walk straight in. You step down into a sunken plaza, pass through the lower level, and climb back up into the courtyard. Each turn reveals more of what the wall was hiding. Dorm blocks, the social hub and the shared rooms are linked to each other, so living and leisure overlap instead of sitting on separate floors.' },
+      { layout: 'row', images: [3, 4, 5], kicker: 'Inside', title: 'Behind the wall', text: 'A courtyard with a shallow pool, a terrace above it, and a hub where students from different blocks meet.' },
+      { layout: 'image-right', images: [6], imageSpan: 7, kicker: 'Model', title: 'The study model', text: 'A translucent screen wall wraps the solid blocks, so the inside is half seen from the street.' },
+      { layout: 'image-left', images: [7], imageSpan: 4, kicker: 'Archive', title: 'The original board', text: 'The board as submitted in 2023: site plan, massing steps, plans for every floor, elevations, a dorm unit, interiors and the section.' }
     ]
   }
 ];
