@@ -418,6 +418,11 @@ export const LARGE_PROJECTS: Project[] = [
     role: "Designer, Artist",
     designAdvisor: "Shanchao Xin",
     displaySize: 'large',
+    videoUrl: '/projects/harvest-year/presentation.mp4',
+    videoPoster: '/projects/harvest-year/presentation-poster.jpg',
+    videoLabel: 'Project Presentation',
+    videoCaption: 'Project presentation video · 5:00 · With sound',
+    videoPosition: 'before',
     schematicImages: [
       "https://i.imgur.com/Mr4jt2u.jpeg",
       "https://i.imgur.com/JAZcYrU.jpeg",
