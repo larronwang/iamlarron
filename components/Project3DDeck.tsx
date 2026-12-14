@@ -1,7 +1,7 @@
 import React, { useId, useRef, useState } from 'react';
 import { Project } from '../types';
 import { ArrowRight } from 'lucide-react';
-import { DEFAULT_PORTFOLIO_ZOOM, deckScale } from '../interactionLayout';
+import { DECK_ROW_BREAKPOINT, DEFAULT_PORTFOLIO_ZOOM, deckCard, deckFitScale, deckMargins, deckRowHeightCap } from '../interactionLayout';
 import { useInteractiveViewport } from './useInteractiveViewport';
 import ZoomControls from './ZoomControls';
 
@@ -26,13 +26,24 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
   const deckId = `deck-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const containerRef = useRef<HTMLDivElement>(null);
   const viewport = useInteractiveViewport(containerRef, DEFAULT_PORTFOLIO_ZOOM);
-  const scale = deckScale(viewport.width, viewport.height) * viewport.zoom;
+  const groupOf = (id: string) => groups.findIndex(group => group.ids.includes(id));
+  // Phones and portrait screens stack one row per discipline; landscape screens keep one continuous row
+  const narrow = viewport.width > 0 && groups.length > 1
+    && (viewport.width < DECK_ROW_BREAKPOINT || viewport.height >= viewport.width * 0.8);
+  const allIndices = projects.map((_, index) => index);
+  const rows: number[][] = narrow
+    ? groups.map((_, g) => allIndices.filter(index => groupOf(projects[index].id) === g))
+        .map((row, g, list) => g === list.length - 1 ? [...row, ...allIndices.filter(index => groupOf(projects[index].id) < 0)] : row)
+        .filter(row => row.length > 0)
+    : [allIndices];
+  const rowStarts = rows.map(row => row.map((index, i) => i > 0 && groupOf(projects[index].id) !== groupOf(projects[row[i - 1]].id)));
+  const marginOf = new Map<number, number>();
+  rows.forEach((row, r) => deckMargins(rowStarts[r]).forEach((margin, i) => marginOf.set(row[i], margin)));
+  // The default (100%) fits every album, first to last, inside the viewport
+  const heightCap = narrow ? deckRowHeightCap(viewport.height, rows.length) : undefined;
+  const fitScale = Math.min(...rowStarts.map(starts => deckFitScale(viewport.width, viewport.height, starts, 16, heightCap)));
+  const scale = fitScale * viewport.zoom;
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
-  const seededRandom = (seed: number) => {
-    const x = Math.sin(seed * 9999) * 10000;
-    return x - Math.floor(x);
-  };
 
   const hoveredProject = hoveredIndex !== null ? projects[hoveredIndex] : null;
   
@@ -41,11 +52,6 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
 
   const activePushDistance = getActivePushDistance() * scale;
 
-  const groupOf = (id: string) => groups.findIndex(group => group.ids.includes(id));
-  // Covers right of centre are more foreshortened, so later gaps need less space to look the same
-  const groupGaps = [285, 180];
-  const boundaryIndex = (index: number) =>
-    projects.slice(1, index + 1).filter((p, i) => groupOf(p.id) !== groupOf(projects[i].id)).length - 1;
 
   return (
     <div ref={containerRef} className={`w-full h-full min-h-0 ${className} flex flex-col`}>
@@ -108,28 +114,23 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
       `}</style>
 
       <div aria-label="Project gallery" className={`${deckId}-container w-full flex-1 min-h-0 overflow-auto no-scrollbar flex`}>
-        <div className="flex items-end px-6 sm:px-10 pb-20 pt-8 mx-auto min-h-full" style={{ transformStyle: 'preserve-3d' }}>
-          {projects.map((project, index) => {
-            const r1 = seededRandom(index * 7 + 1);
-            const r2 = seededRandom(index * 3 + 2);
-            const r3 = seededRandom(index * 11 + 3);
-            
-            const baseWidth = 440;
-            const baseMargin = -320;
-
-            const variance = 10;
-            const width = (baseWidth + (r1 * variance * 2 - variance)) * scale;
+        <div className={narrow ? 'flex flex-col justify-center gap-5 w-full min-h-full py-4' : 'flex mx-auto min-h-full'} style={{ transformStyle: 'preserve-3d' }}>
+        {rows.map((row, rowIndex) => (
+        <div key={rowIndex} className={narrow ? 'flex items-end px-6 mx-auto' : 'flex items-end px-6 sm:px-10 pb-20 pt-8 mx-auto min-h-full'} style={{ transformStyle: 'preserve-3d' }}>
+          {row.map(index => {
+            const project = projects[index];
+            const card = deckCard(index);
+            const width = card.width * scale;
             // Image is strictly square, but card container is taller to fit text below
-            const imageHeight = width; 
-            const textHeight = 104;
+            const imageHeight = width;
+            const textHeight = narrow ? 8 : 104;
             const totalHeight = imageHeight + textHeight;
 
-            const baseRotY = 50 + (r2 * 5); 
-            const baseRotX = (r3 * 4 - 2);
-            const baseRotZ = (r1 * 2 - 1);
+            const baseRotY = card.rotY;
+            const baseRotX = card.rotX;
+            const baseRotZ = card.rotZ;
 
-            const startsGroup = index > 0 && groupOf(project.id) !== groupOf(projects[index - 1].id);
-            const marginLeft = index === 0 ? 0 : (baseMargin + (startsGroup ? (groupGaps[boundaryIndex(index)] ?? groupGaps[groupGaps.length - 1]) : 0)) * scale;
+            const marginLeft = (marginOf.get(index) ?? 0) * scale;
 
             const isHovered = hoveredIndex === index;
             const isLeft = hoveredIndex !== null && index < hoveredIndex;
@@ -207,7 +208,7 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
                 <div 
                   className={`
                     absolute left-0 w-full flex flex-col justify-start pt-4 transition-all duration-500
-                    ${isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}
+                    ${isHovered && !narrow ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'}
                   `}
                   style={{ top: `${imageHeight}px`, height: `${textHeight}px` }}
                 >
@@ -232,6 +233,8 @@ const Project3DDeck: React.FC<Project3DDeckProps> = ({
               </div>
             );
           })}
+        </div>
+        ))}
         </div>
       </div>
     </div>

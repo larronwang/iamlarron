@@ -11,9 +11,9 @@ runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.Modul
 const { HERO_NAME, HERO_WORDMARK, heroWordmarkLayout, deckScale, wheelZoom, handleZoomWheel, MIN_ZOOM, MAX_ZOOM } = module.exports;
 const { DEFAULT_HOME_ZOOM, DEFAULT_PORTFOLIO_ZOOM } = module.exports;
 
-test('home starts at 80% and portfolio at 70% without losing responsive sizing', () => {
+test('home starts at 80% and portfolio at its fitted size without losing responsive sizing', () => {
   assert.equal(DEFAULT_HOME_ZOOM, 0.8);
-  assert.equal(DEFAULT_PORTFOLIO_ZOOM, 0.7);
+  assert.equal(DEFAULT_PORTFOLIO_ZOOM, 1);
   for (const [width, height] of [[390, 844], [1280, 720]]) {
     const fullSize = heroWordmarkLayout(width, height, 1);
     const defaultSize = heroWordmarkLayout(width, height, DEFAULT_HOME_ZOOM);
@@ -80,5 +80,17 @@ test('Ctrl and Command wheel gestures zoom locally; ordinary and consumed wheel 
       preventDefault: () => assert.fail('Must not consume ordinary or already-consumed wheel'),
       stopPropagation: () => assert.fail('Must not consume ordinary or already-consumed wheel') };
     assert.equal(handleZoomWheel(event, () => assert.fail('Must not zoom'), 720), false);
+  }
+});
+
+test('the album deck fits first to last album on any screen', () => {
+  const { deckFitScale, deckSpan } = module.exports;
+  // 20 albums in three groups, as on the site
+  const starts = Array.from({ length: 20 }, (_, i) => i === 6 || i === 11);
+  for (const [w, h] of [[375, 700], [390, 844], [768, 1024], [1280, 720], [1440, 900], [1920, 1080], [2560, 1440]]) {
+    const scale = deckFitScale(w, h - 200, starts);
+    const span = deckSpan(w, scale, starts);
+    assert.ok(span.left >= 0 && span.right <= w, `deck fits at ${w}x${h}`);
+    assert.ok(scale > 0);
   }
 });
