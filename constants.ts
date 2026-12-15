@@ -3,8 +3,8 @@ import { Project } from './types';
 const LOREM_IPSUM = "This project explores the relationship between digital interfaces and human intuition. Through a rigorous process of iteration and user testing, we arrived at a solution that feels both inevitable and surprising.";
 
 export const ABOUT_DATA = {
-  title: "Human-centeredness matters — it sees people as they truly are, not as perfect models.",
-  description: "I am a Digital Media master's student at Georgia Tech with a background in architecture. I combine user research, visual storytelling, and coded prototypes to design interactive experiences across games, web interfaces, and VR/XR.",
+  title: "How much of an experience can I leave to the person entering it?",
+  description: "I studied architecture at Tianjin University, where I also acted in and directed student theater, and I am now a Digital Media master’s student at Georgia Tech. I still think like an architect about space and like a director about timing. Across games, VR film, and sensor-driven worlds, I build environments that respond to what people naturally do. My favorite part is watching someone discover something they didn’t know they could do.",
   // You can change this URL to any image link you prefer
   imageUrl: "https://i.imgur.com/mzOlKIx.jpeg"
 };
@@ -17,7 +17,7 @@ const NEW_PROJECTS: Project[] = [
     description: 'An interactive postcard about the memories, small talk, and unspoken feelings shared around a restaurant table.',
     fullDescription: 'I think of eating together as an excuse for conversation and connection. In this p5.js narrative, one table stays in place as guests and their stories come and go: first a family celebrating a daughter’s next step, then the many lives suggested by an empty table.',
     imageUrl: '/projects/same-table/cover-square-original.png',
-    year: 'Fall 2026',
+    year: 'September — November 2026',
     role: 'Designer, Developer, Writer',
     displaySize: 'medium',
     tools: ['JavaScript', 'p5.js', 'Illustration', 'Interactive Narrative'],
@@ -41,13 +41,13 @@ const NEW_PROJECTS: Project[] = [
     description: 'One restaurant, two partners, one opening night.',
     fullDescription: 'THE PASS is a two-player local co-op restaurant game in Unity. One player cooks in the kitchen with a DualSense; the other runs the dining room with a keyboard and mouse. On the bistro’s opening night, three tables order eight dishes, and two of them hide a story: a secret proposal and a pizza that is not on the menu. The game asks players not only to cook well, but to know when to serve a guest and when to leave them their moment.',
     imageUrl: '/projects/the-pass/cover-designed.jpg',
-    year: '2026 — Present',
+    year: 'September 2026 — Present',
     role: 'Game Designer, Developer',
     status: 'In development · Unity 6 · Local co-op',
     displaySize: 'medium',
     tools: ['Unity 6', 'C#', 'DualSense Input', 'Blender', 'Game Design', 'Systems Design', 'Playtesting'],
-    externalUrl: '/demos/the-pass.html',
-    externalUrlLabel: 'Play the early browser prototype',
+    externalUrl: '/play/the-pass/index.html',
+    externalUrlLabel: 'Play The Pass in your browser',
     caseStudy: [
       { heading: 'The idea', body: 'THE PASS is a local co-op restaurant game for two. One player is the chef and one is the waiter, and together they run the opening night of a small city bistro. Most kitchen games ask how fast a team can clear orders. This one asks a different question: when the food and the guests’ experience matter equally, how do two people communicate, set priorities and trust each other?' },
       { heading: 'Three pillars', body: 'Craft: cutting, searing, stirring, baking and plating are short hands-on minigames, and the result shows in the food itself rather than in a progress bar. Hospitality: guests want different things. The elderly couple wants calm, the anniversary couple wants privacy, and the family enjoys a chat, so good service means responding at the right moment rather than as often as possible. Cooperation: the kitchen owns food quality and the dining room owns the guests, and everything between them passes through the pass.' },
@@ -57,7 +57,7 @@ const NEW_PROJECTS: Project[] = [
       { heading: 'Reading the room', body: 'Guest Notes in the corner of the waiter’s screen show what each booking says: who wants a quiet dinner, who is celebrating. Other details are discovered while serving and are never spoiled in advance. The goal is not to chat more but to judge timing. Refilling a glass that is nearly empty helps; refilling a full one again and again does not.' },
       { heading: 'Scoring', body: 'The score is half Food Quality and half Hospitality. Food Quality is read from the real cooking steps, weighted per dish. Hospitality is split into service timing (20), guest needs (15) and social awareness (15). A flawed dish can still be served, and one mistake never ends the night. These numbers are a design baseline to be tuned through two-player playtests.' },
       { heading: 'How it evolved', body: 'The project did not start as a complete simulation. It started with one playable steak service and grew through play. A browser prototype tested the loop, then Unity took over: first one full service with a paper menu and tickets, then separate devices, then more variety with the salad and table setting. Table setting began as dragging every fork and knife; it felt repetitive, so cutlery became one bundle. The soup showed that players did not know what to do next, which led to step cards at every complex station. The latest stage moved from adding dishes to building one evening a player can follow.' },
-      { heading: 'Where it stands', body: 'As of December 2026, five dishes, table setting, water service, the paper menu and tickets, the night city and the two-device controls are playable. The proposal cake and the secret pizza work as dishes. Still to come: tables arriving in phases with several orders at once, the full story hand-offs, guests leaving, the closing and the end-of-night score, followed by a full two-player playtest.' }
+      { heading: 'Where it stands', body: 'As of December 2026, Opening Night plays from start to finish: set the tables, open the doors, seat three parties as they arrive, juggle eight dishes, carry both stories across the pass, bring each bill, clear up and close for the final rating. The browser version runs the same level. The chef can use a controller or the keyboard, so it can also be tried alone. Still to come: full two-player playtests, then tuning the pacing and the score from what they show.' }
     ],
     schematicImages: [
       '/projects/the-pass/hero-game.jpg',
@@ -159,7 +159,7 @@ const NEW_PROJECTS: Project[] = [
       { layout: 'wide', images: [33], kicker: 'Evaluation', title: 'Half food, half hospitality', text: 'Food quality is read from the cooking itself. Hospitality covers timing, needs and social awareness, and cannot be farmed by repeating a gesture.', quote: 'Good service completes the order. Hospitality considers how this person experiences the evening.' },
       { layout: 'wide', images: [34], kicker: 'Analysis', title: 'What the pitch became', text: 'The focus on care survived. Session length, listening, kitchen depth, controls and scoring all changed once the game was played.' },
       { layout: 'wide', images: [35], kicker: 'Process', title: 'One playable loop at a time', text: 'Each stage ended with play, not with a feature list, and each left a rule I still design by.' },
-      { layout: 'wide', images: [36], kicker: 'Next', title: 'Toward a full opening night', text: 'The dishes work on their own. Next is the evening around them: tables arriving in phases, several orders at once, both stories, closing and the final score.' }
+      { layout: 'wide', images: [36], kicker: 'Next', title: 'Opening Night, start to finish', text: 'The evening now runs from setting the first table to closing the doors and reading the final rating. Next come two-player playtests, and tuning the pacing and score from what they show.' }
     ]
   }
 ];
@@ -324,7 +324,7 @@ export const LARGE_PROJECTS: Project[] = [
     description: 'A pixel-art world rebuilt by the temperature, humidity and light around you.',
     fullDescription: 'The Last Atlas is a game-like experience in which a little wizard carries a lantern through a world that has fallen into darkness. He cannot rebuild it alone: an Arduino reads the temperature, humidity and light of the room you are in, and every World Pulse turns those readings into new land. The digital world also asks something back. Dying flowers, a dying tree and a burning forest only recover when you carry the sensors somewhere more humid or cooler, so the game changes where you go in real life.',
     imageUrl: '/projects/the-last-atlas/cover.jpg',
-    year: 'Fall 2026',
+    year: 'October — December 2026',
     role: 'Solo — Concept, Programming, Pixel Art, Hardware',
     displaySize: 'large',
     status: 'Playable prototype · Arduino + p5.js',
@@ -437,7 +437,7 @@ export const MEDIUM_PROJECTS: Project[] = [
     description: 'A desktop calendar you can drag, draw on and flip like paper.',
     fullDescription: 'Yiyang’s Calendar is a Java Swing desktop calendar built up over a semester of assignments, from an empty window with controls to custom-painted day and month views, stroke gestures and an interactive page-turn animation. Every view is drawn by hand in Java2D rather than assembled from stock components, so each interaction (dragging out a new event, moving one, drawing a check mark to tag it, pulling a page across to change the month) had to be designed, hit-tested and painted from scratch.',
     imageUrl: '/projects/calendar/cover.jpg',
-    year: 'Fall 2026',
+    year: 'September — December 2026',
     role: 'Solo — Interaction Design & Java Development',
     displaySize: 'medium',
     status: 'Course project · Java desktop app',
@@ -502,7 +502,7 @@ export const MEDIUM_PROJECTS: Project[] = [
     description: 'A grandmother gets the house ready for a birthday. Her camera sees what she cannot.',
     fullDescription: 'Snapshot is a first-person narrative game in Godot 4, made by an eight-person student team. You play Diane, a grandmother in her eighties preparing her house for her granddaughter’s birthday: bake the cake, hang the banner and balloons, set the table. What Diane sees is not always what is there. Her old Polaroid camera always shows the truth, and the photographs slowly reveal how far her perception has drifted. I was a game developer on the team and took part in the early story and concept discussions. I built half of the kitchen gameplay, all of the banner, balloon and table-setting gameplay, and the rules that decide when each task is finished. I also wrote the final in-game instructions, led the final round of debugging, and modelled and textured some of the items.',
     imageUrl: '/projects/snapshot/cover.jpg',
-    year: 'Fall 2026',
+    year: 'September — December 2026',
     role: 'Game Developer · Team of 8',
     displaySize: 'medium',
     status: 'Playable in the browser · Godot 4 · Team project',

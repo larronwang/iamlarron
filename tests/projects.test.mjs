@@ -48,10 +48,12 @@ test('every new project has a real local cover, process images, captions and cas
 test('demo destinations are correct and the self-contained game is included', () => {
   assert.equal(ALL_PROJECTS.find(p => p.id === 'l-same-table').externalUrl, 'https://same-table-next-time.netlify.app');
   const pass = ALL_PROJECTS.find(p => p.id === 'l-the-pass');
-  assert.equal(pass.externalUrl, '/demos/the-pass.html');
+  assert.equal(pass.externalUrl, '/play/the-pass/index.html');
   const html = readFileSync(resolve(root, 'public', pass.externalUrl.slice(1)), 'utf8');
   assert.match(html, /The Pass/);
-  assert.match(html, /Start a 4-minute service/);
+  const files = html.match(/Build\/[\w.]+/g);
+  assert.equal(files.length, 4);
+  for (const file of files) assert.ok(existsSync(resolve(root, 'public/play/the-pass', file)), `Missing build file: ${file}`);
 });
 
 test('HCI contribution, team attribution and unvalidated concepts are explicit', () => {
